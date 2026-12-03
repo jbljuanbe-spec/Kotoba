@@ -9,6 +9,7 @@ import { vistaVocabulario } from './vocabulario.js';
 import { vistaShadowing } from './shadowing.js';
 import { vistaKanji } from './kanji.js';
 import { vistaHoy, vistaPracticar } from './hoy.js';
+import { vistaExpress } from './express.js';
 import { vigilarFotos } from './fotos.js';
 
 const vista = document.getElementById('vista');
@@ -41,13 +42,14 @@ const RUTAS = {
   vocabulario: () => vistaVocabulario(vista, avisar, refrescarBadge),
   shadowing: () => vistaShadowing(vista, avisar),
   kanji: () => vistaKanji(vista, avisar),
+  express: () => vistaExpress(vista),
   repaso: () => vistaRepaso(vista, refrescarBadge),
   perfil: () => vistaPerfil(vista, avisar)
 };
 
 // Rutas antiguas que siguen funcionando.
 // Pestaña de la barra que queda marcada en cada ruta.
-const PESTANA = { repaso: 'hoy', vocabulario: 'practicar', shadowing: 'practicar', kanji: 'practicar' };
+const PESTANA = { repaso: 'hoy', vocabulario: 'practicar', shadowing: 'practicar', kanji: 'practicar', express: 'practicar' };
 const ALIAS = { progreso: 'viaje', biblioteca: 'lecciones', ejercicios: 'lecciones' };
 
 function enrutar() {

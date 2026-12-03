@@ -85,6 +85,7 @@ export async function vistaPracticar(cont) {
   const filas = [
     ['語', 'Vocabulario', '30 palabras nuevas al día, en series de 10', '#vocabulario'],
     ['漢', 'Kanji', 'Lecturas, significado y orden de los trazos', '#kanji'],
+    ['急', 'Repaso express N4', 'Vocabulario, gramática y partículas del examen', '#express'],
     ['声', 'Shadowing', 'Frases para repetir en voz alta', '#shadowing']
   ];
   cont.innerHTML = `

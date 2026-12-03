@@ -1,0 +1,773 @@
+{
+"nombre": "Repaso express N4",
+"tarjetas": [
+{
+"id": "v000",
+"t": "vocab",
+"f": "今年",
+"r": "ことし",
+"e": "este año"
+},
+{
+"id": "v001",
+"t": "vocab",
+"f": "夏",
+"r": "なつ",
+"e": "verano"
+},
+{
+"id": "v002",
+"t": "vocab",
+"f": "家族",
+"r": "かぞく",
+"e": "familia"
+},
+{
+"id": "v003",
+"t": "vocab",
+"f": "山",
+"r": "やま",
+"e": "montaña"
+},
+{
+"id": "v004",
+"t": "vocab",
+"f": "泊まる",
+"r": "とまる",
+"e": "alojarse, pasar la noche"
+},
+{
+"id": "v005",
+"t": "vocab",
+"f": "駅",
+"r": "えき",
+"e": "estación"
+},
+{
+"id": "v006",
+"t": "vocab",
+"f": "バス停",
+"r": "バスてい",
+"e": "parada de bus"
+},
+{
+"id": "v007",
+"t": "vocab",
+"f": "近く",
+"r": "ちかく",
+"e": "cerca; casi",
+"n": "30分近く = casi 30 minutos"
+},
+{
+"id": "v008",
+"t": "vocab",
+"f": "以上",
+"r": "いじょう",
+"e": "más de, o más",
+"n": "2時間以上 = más de 2 horas"
+},
+{
+"id": "v009",
+"t": "vocab",
+"f": "細い",
+"r": "ほそい",
+"e": "estrecho, fino",
+"n": "細い道 = camino estrecho"
+},
+{
+"id": "v010",
+"t": "vocab",
+"f": "道",
+"r": "みち",
+"e": "camino"
+},
+{
+"id": "v011",
+"t": "vocab",
+"f": "歩く",
+"r": "あるく",
+"e": "caminar"
+},
+{
+"id": "v012",
+"t": "vocab",
+"f": "小さい",
+"r": "ちいさい",
+"e": "pequeño"
+},
+{
+"id": "v013",
+"t": "vocab",
+"f": "大きい",
+"r": "おおきい",
+"e": "grande"
+},
+{
+"id": "v014",
+"t": "vocab",
+"f": "古い",
+"r": "ふるい",
+"e": "viejo, antiguo",
+"n": "Se usa para cosas, no para personas"
+},
+{
+"id": "v015",
+"t": "vocab",
+"f": "息子",
+"r": "むすこ",
+"e": "hijo"
+},
+{
+"id": "v016",
+"t": "vocab",
+"f": "冷蔵庫",
+"r": "れいぞうこ",
+"e": "nevera"
+},
+{
+"id": "v017",
+"t": "vocab",
+"f": "便利",
+"r": "べんり",
+"e": "práctico, cómodo",
+"n": "便利ではありません = no es práctico"
+},
+{
+"id": "v018",
+"t": "vocab",
+"f": "湖",
+"r": "みずうみ",
+"e": "lago"
+},
+{
+"id": "v019",
+"t": "vocab",
+"f": "部屋",
+"r": "へや",
+"e": "habitación"
+},
+{
+"id": "v020",
+"t": "vocab",
+"f": "荷物",
+"r": "にもつ",
+"e": "equipaje"
+},
+{
+"id": "v021",
+"t": "vocab",
+"f": "置く",
+"r": "おく",
+"e": "dejar, poner"
+},
+{
+"id": "v022",
+"t": "vocab",
+"f": "窓",
+"r": "まど",
+"e": "ventana"
+},
+{
+"id": "v023",
+"t": "vocab",
+"f": "開ける",
+"r": "あける",
+"e": "abrir"
+},
+{
+"id": "v024",
+"t": "vocab",
+"f": "涼しい",
+"r": "すずしい",
+"e": "fresco (agradable)"
+},
+{
+"id": "v025",
+"t": "vocab",
+"f": "風",
+"r": "かぜ",
+"e": "viento"
+},
+{
+"id": "v026",
+"t": "vocab",
+"f": "空気",
+"r": "くうき",
+"e": "aire"
+},
+{
+"id": "v027",
+"t": "vocab",
+"f": "景色",
+"r": "けしき",
+"e": "paisaje"
+},
+{
+"id": "v028",
+"t": "vocab",
+"f": "美しい",
+"r": "うつくしい",
+"e": "hermoso"
+},
+{
+"id": "v029",
+"t": "vocab",
+"f": "夜",
+"r": "よる",
+"e": "noche"
+},
+{
+"id": "v030",
+"t": "vocab",
+"f": "星",
+"r": "ほし",
+"e": "estrella"
+},
+{
+"id": "v031",
+"t": "vocab",
+"f": "虫",
+"r": "むし",
+"e": "insecto"
+},
+{
+"id": "v032",
+"t": "vocab",
+"f": "明るい",
+"r": "あかるい",
+"e": "claro, con luz"
+},
+{
+"id": "v033",
+"t": "vocab",
+"f": "散歩",
+"r": "さんぽ",
+"e": "paseo"
+},
+{
+"id": "v034",
+"t": "vocab",
+"f": "出かける",
+"r": "でかける",
+"e": "salir (de casa)"
+},
+{
+"id": "v035",
+"t": "vocab",
+"f": "休む",
+"r": "やすむ",
+"e": "descansar"
+},
+{
+"id": "v036",
+"t": "vocab",
+"f": "泳ぐ",
+"r": "およぐ",
+"e": "nadar"
+},
+{
+"id": "v037",
+"t": "vocab",
+"f": "昼寝",
+"r": "ひるね",
+"e": "siesta"
+},
+{
+"id": "v038",
+"t": "vocab",
+"f": "毎日",
+"r": "まいにち",
+"e": "cada día"
+},
+{
+"id": "v039",
+"t": "vocab",
+"f": "楽しい",
+"r": "たのしい",
+"e": "divertido"
+},
+{
+"id": "v040",
+"t": "vocab",
+"f": "生活",
+"r": "せいかつ",
+"e": "vida cotidiana"
+},
+{
+"id": "v041",
+"t": "vocab",
+"f": "帰る",
+"r": "かえる",
+"e": "volver"
+},
+{
+"id": "v042",
+"t": "vocab",
+"f": "乗る",
+"r": "のる",
+"e": "subir (a un transporte)"
+},
+{
+"id": "v043",
+"t": "vocab",
+"f": "着く",
+"r": "つく",
+"e": "llegar"
+},
+{
+"id": "v044",
+"t": "vocab",
+"f": "入る",
+"r": "はいる",
+"e": "entrar"
+},
+{
+"id": "v045",
+"t": "vocab",
+"f": "消しゴム",
+"r": "けしゴム",
+"e": "goma de borrar"
+},
+{
+"id": "v046",
+"t": "vocab",
+"f": "忘れる",
+"r": "わすれる",
+"e": "olvidar"
+},
+{
+"id": "v047",
+"t": "vocab",
+"f": "貸す",
+"r": "かす",
+"e": "prestar"
+},
+{
+"id": "v048",
+"t": "vocab",
+"f": "隣",
+"r": "となり",
+"e": "de al lado",
+"n": "隣の人 = la persona de al lado"
+},
+{
+"id": "v049",
+"t": "vocab",
+"f": "本棚",
+"r": "ほんだな",
+"e": "estantería"
+},
+{
+"id": "v050",
+"t": "vocab",
+"f": "漫画",
+"r": "まんが",
+"e": "manga, cómic"
+},
+{
+"id": "v051",
+"t": "vocab",
+"f": "買う",
+"r": "かう",
+"e": "comprar"
+},
+{
+"id": "v052",
+"t": "vocab",
+"f": "間に合う",
+"r": "まにあう",
+"e": "llegar a tiempo"
+},
+{
+"id": "v053",
+"t": "vocab",
+"f": "食事",
+"r": "しょくじ",
+"e": "comida, comer"
+},
+{
+"id": "v054",
+"t": "vocab",
+"f": "両親",
+"r": "りょうしん",
+"e": "padres"
+},
+{
+"id": "v055",
+"t": "vocab",
+"f": "反対",
+"r": "はんたい",
+"e": "oposición, oponerse"
+},
+{
+"id": "v056",
+"t": "vocab",
+"f": "勉強",
+"r": "べんきょう",
+"e": "estudio, estudiar"
+},
+{
+"id": "v057",
+"t": "vocab",
+"f": "寒い",
+"r": "さむい",
+"e": "frío (tiempo)",
+"n": "寒そう = parece que hace frío"
+},
+{
+"id": "v058",
+"t": "vocab",
+"f": "強い",
+"r": "つよい",
+"e": "fuerte"
+},
+{
+"id": "v059",
+"t": "vocab",
+"f": "大事",
+"r": "だいじ",
+"e": "importante"
+},
+{
+"id": "v060",
+"t": "vocab",
+"f": "お客様",
+"r": "おきゃくさま",
+"e": "cliente, invitado"
+},
+{
+"id": "v061",
+"t": "vocab",
+"f": "会う",
+"r": "あう",
+"e": "encontrarse, ver a alguien"
+},
+{
+"id": "v062",
+"t": "vocab",
+"f": "靴",
+"r": "くつ",
+"e": "zapatos"
+},
+{
+"id": "v063",
+"t": "vocab",
+"f": "履く",
+"r": "はく",
+"e": "ponerse (zapatos, pantalones)"
+},
+{
+"id": "v064",
+"t": "vocab",
+"f": "ちょうど",
+"r": "ちょうど",
+"e": "justo, precisamente"
+},
+{
+"id": "v065",
+"t": "vocab",
+"f": "30分",
+"r": "さんじゅっぷん",
+"e": "30 minutos",
+"n": "分 = ぷん/ふん: 30分 es ぷん"
+},
+{
+"id": "v066",
+"t": "vocab",
+"f": "2時間",
+"r": "にじかん",
+"e": "2 horas"
+},
+{
+"id": "v067",
+"t": "vocab",
+"f": "一週間",
+"r": "いっしゅうかん",
+"e": "una semana"
+},
+{
+"id": "v068",
+"t": "vocab",
+"f": "2時間以上",
+"r": "にじかんいじょう",
+"e": "más de 2 horas"
+},
+{
+"id": "v069",
+"t": "vocab",
+"f": "30分近く",
+"r": "さんじゅっぷんちかく",
+"e": "casi 30 minutos"
+},
+{
+"id": "g00",
+"t": "gram",
+"f": "V-た ＋ ところ",
+"e": "Acabo de hacer algo.",
+"n": "ちょうど食べたところです = acabo de comer"
+},
+{
+"id": "g01",
+"t": "gram",
+"f": "V-ている ＋ ところ",
+"e": "Estoy justo en medio de hacer algo.",
+"n": "食べているところです = estoy comiendo ahora mismo"
+},
+{
+"id": "g02",
+"t": "gram",
+"f": "V diccionario ＋ ところ",
+"e": "Estoy a punto de hacer algo.",
+"n": "食べるところです = voy a comer ya"
+},
+{
+"id": "g03",
+"t": "gram",
+"f": "V diccionario / V-ない ＋ つもり",
+"e": "Tengo intención de (no) hacer algo.",
+"n": "行くつもりです / 行かないつもりです"
+},
+{
+"id": "g04",
+"t": "gram",
+"f": "forma plana ＋ かもしれない",
+"e": "Quizá, puede que.",
+"n": "間に合うかもしれない = puede que llegue a tiempo"
+},
+{
+"id": "g05",
+"t": "gram",
+"f": "V-た / V-ない ＋ まま",
+"e": "Dejar algo tal cual, sin cambiarlo.",
+"n": "買ったまま読んでいない = comprado y sin leer"
+},
+{
+"id": "g06",
+"t": "gram",
+"f": "V-ない → V-なくても いい",
+"e": "No hace falta hacer algo.",
+"n": "行かなくてもいいです"
+},
+{
+"id": "g07",
+"t": "gram",
+"f": "V-ない → V-なくては いけない",
+"e": "Hay que hacer algo (obligación). También なくてはならない.",
+"n": "行かなくてはいけません"
+},
+{
+"id": "g08",
+"t": "gram",
+"f": "V-て ＋ は いけない",
+"e": "Está prohibido hacer algo.",
+"n": "ここで食べてはいけません · そんなくつではいけません (で+は)"
+},
+{
+"id": "g09",
+"t": "gram",
+"f": "V-ば (condicional)",
+"e": "Si haces algo. Se forma cambiando la última sílaba u → e + ば.",
+"n": "乗れば間に合う · 行く → 行けば"
+},
+{
+"id": "g10",
+"t": "gram",
+"f": "V-て ＋ も",
+"e": "Aunque, incluso si.",
+"n": "反対されても行きます = iré aunque se opongan"
+},
+{
+"id": "g11",
+"t": "gram",
+"f": "V-ます(raíz) / adjetivo sin い ＋ そう",
+"e": "Parece que, tiene pinta de. いい → よさそう.",
+"n": "買いそう · 寒そう"
+},
+{
+"id": "g12",
+"t": "gram",
+"f": "forma plana ＋ し",
+"e": "Además; enumera razones.",
+"n": "風が強いし、寒そうだから..."
+},
+{
+"id": "g13",
+"t": "gram",
+"f": "forma plana ＋ から",
+"e": "Porque; así que.",
+"n": "寒いから、出かけたくない"
+},
+{
+"id": "g14",
+"t": "gram",
+"f": "V-て ＋ くれる",
+"e": "Alguien hace algo POR MÍ.",
+"n": "隣の人が貸してくれました"
+},
+{
+"id": "g15",
+"t": "gram",
+"f": "V-て ＋ あげる",
+"e": "Yo hago algo POR otra persona.",
+"n": "友達に貸してあげました"
+},
+{
+"id": "g16",
+"t": "gram",
+"f": "V-て ＋ もらう",
+"e": "Recibo el favor de alguien (la persona va con に).",
+"n": "友達に貸してもらいました"
+},
+{
+"id": "g17",
+"t": "gram",
+"f": "V-たり V-たり する",
+"e": "Hacer cosas como X y Y.",
+"n": "散歩をしたり、泳いだりしました"
+},
+{
+"id": "g18",
+"t": "gram",
+"f": "V diccionario ＋ と",
+"e": "Al hacer X (resultado natural).",
+"n": "ホテルに着くと、息子は..."
+},
+{
+"id": "g19",
+"t": "gram",
+"f": "V-て ＋ から",
+"e": "Después de hacer X.",
+"n": "休んでから、散歩に出かけました"
+},
+{
+"id": "g20",
+"t": "gram",
+"f": "V pasiva (〜される)",
+"e": "Ser objeto de la acción.",
+"n": "反対する → 反対される"
+},
+{
+"id": "p00",
+"t": "part",
+"f": "ホテル（　）泊まる",
+"e": "に",
+"n": "Lugar donde te alojas: ホテルに泊まる"
+},
+{
+"id": "p01",
+"t": "part",
+"f": "タクシー（　）行く",
+"e": "で",
+"n": "Medio de transporte: タクシーで行く"
+},
+{
+"id": "p02",
+"t": "part",
+"f": "湖（　）泳ぐ",
+"e": "で",
+"n": "Lugar donde ocurre la acción: 湖で泳ぐ"
+},
+{
+"id": "p03",
+"t": "part",
+"f": "風（　）強い",
+"e": "が",
+"n": "Sujeto de una cualidad: 風が強い"
+},
+{
+"id": "p04",
+"t": "part",
+"f": "道（　）歩く",
+"e": "を",
+"n": "Recorrido (por dónde): 道を歩く"
+},
+{
+"id": "p05",
+"t": "part",
+"f": "となりの人（　）貸す",
+"e": "に",
+"n": "Persona que recibe: 人に貸す"
+},
+{
+"id": "p06",
+"t": "part",
+"f": "山の中（　）ある",
+"e": "に",
+"n": "Dónde existe algo (ある/いる): 山の中にある"
+},
+{
+"id": "p07",
+"t": "part",
+"f": "駅（　）バス停（　）",
+"e": "から ／ まで",
+"n": "Desde... hasta...: 駅からバス停まで"
+},
+{
+"id": "p08",
+"t": "part",
+"f": "家族（　）泊まりました",
+"e": "で",
+"n": "Con quién / en grupo: 家族で"
+},
+{
+"id": "p09",
+"t": "part",
+"f": "そんなくつ（　）は いけません",
+"e": "で",
+"n": "で + は: そんなくつではいけません"
+},
+{
+"id": "p10",
+"t": "part",
+"f": "コンサート（　）間に合う",
+"e": "に",
+"n": "Llegar a tiempo a algo: ～に間に合う"
+},
+{
+"id": "p11",
+"t": "part",
+"f": "テレビ（　）見たい",
+"e": "が",
+"n": "Con 〜たい vale が (también を): テレビが見たい"
+},
+{
+"id": "p12",
+"t": "part",
+"f": "両親（　）話す",
+"e": "に",
+"n": "A quién hablas: 両親に話す"
+},
+{
+"id": "o00",
+"t": "orden",
+"f": "今日は、風が ＿ ＿ ★ ＿ 出かけたくない。\n寒そう ／ 強い ／ し ／ だから",
+"e": "強い → し → 寒そう → だから\n★ = 寒そう (3)"
+},
+{
+"id": "o01",
+"t": "orden",
+"f": "あしたは大事なおきゃくさまに会うから、＿ ＿ ★ ＿ いけませんよ。\nくつ ／ は ／ そんな ／ で",
+"e": "そんな → くつ → で → は\n★ = で (4)"
+},
+{
+"id": "o02",
+"t": "orden",
+"f": "両親に ＿ ＿ ★ ＿ つもりです。\n反対 ／ する ／ 東京で勉強 ／ されても",
+"e": "反対 → されても → 東京で勉強 → する\n★ = 東京で勉強 (3)"
+},
+{
+"id": "e00",
+"t": "elige",
+"f": "わたしの本だなには（　）読んでいない まんがが たくさんあります。\n1 買うあいだ　2 買ったまま　3 買いそうで　4 買っている",
+"e": "2 買ったまま",
+"n": "Comprados y dejados sin leer."
+},
+{
+"id": "e01",
+"t": "elige",
+"f": "えんぴつと消しゴムを忘れたので、となりの人に貸して（　）。\n1 やりました　2 あげました　3 くれました　4 もらいました",
+"e": "3 くれました",
+"n": "La persona de al lado me hizo el favor a mí."
+}
+]
+}
