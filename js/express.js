@@ -3,7 +3,7 @@ import { hablar } from './tts.js';
 
 const CLAVE = 'kotoba-express-v1';
 const DIAS = [0, 1, 3, 7]; // intervalo por caja (días)
-const TIPOS = [['todo', 'Todo'], ['vocab', 'Vocabulario'], ['gram', 'Gramática'], ['part', 'Partículas'], ['orden', 'Orden'], ['elige', 'Elegir']];
+const TIPOS = [['todo', 'Todo'], ['vocab', 'Vocabulario'], ['gram', 'Gramática'], ['part', 'Partículas'], ['orden', 'Orden'], ['elige', 'Elegir'], ['kanji', 'Kanji parecidos']];
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const br = s => esc(s).replace(/\n/g, '<br>');
 
@@ -16,7 +16,7 @@ function frente(t) {
   if (t.t === 'gram') return `<div class="kanji-grande" lang="ja" style="font-size:1.6rem">${esc(t.f)}</div><p class="vista-sub">¿Para qué sirve?</p>`;
   if (t.t === 'part') return `<div class="kanji-grande" lang="ja" style="font-size:1.8rem">${esc(t.f)}</div><p class="vista-sub">¿Qué partícula va?</p>`;
   if (t.t === 'orden') return `<div lang="ja" style="font-size:1.2rem;line-height:1.7">${br(t.f)}</div><p class="vista-sub">Ordena y di la palabra de ★.</p>`;
-  return `<div lang="ja" style="font-size:1.2rem;line-height:1.7">${br(t.f)}</div><p class="vista-sub">¿Qué opción es?</p>`;
+  return `<div lang="ja" style="font-size:1.2rem;line-height:1.7">${br(t.f)}</div><p class="vista-sub">${t.t === 'kanji' ? '¿Qué kanji es cada uno?' : '¿Qué opción es?'}</p>`;
 }
 function dorso(t) {
   if (t.t === 'vocab') return `<div class="kanji-grande" lang="ja" style="font-size:2rem">${esc(t.r)}</div><b>${esc(t.e)}</b>${t.n ? `<p class="vista-sub">${esc(t.n)}</p>` : ''}`;

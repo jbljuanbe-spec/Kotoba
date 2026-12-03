@@ -1677,6 +1677,118 @@
 "f": "34 ちこく：どの文が正しい？\n1 あの とけいは ちこく 2 じゅぎょうに ちこくして すみません 3 でんしゃに ちこく 4 れんらくが ちこく",
 "e": "2",
 "n": "Llegar tarde a clase; reloj/tren/aviso = おくれる."
+},
+{
+"id": "k00",
+"t": "kanji",
+"f": "ばしょ (lugar)\n1 場　2 揚　3 湯",
+"e": "1 場",
+"n": "場 lleva 土 (tierra): un lugar es un trozo de tierra. 揚 = 扌 mano (揚げる freír); 湯 = 氵 agua (agua caliente)."
+},
+{
+"id": "k01",
+"t": "kanji",
+"f": "あるく (caminar)\n1 歩　2 走",
+"e": "1 歩",
+"n": "歩 = 止 + 少: pasos cortos y parar. 走 es はしる (correr), con 土 arriba."
+},
+{
+"id": "k02",
+"t": "kanji",
+"f": "べんり (práctico)\n1 便利　2 便理　3 使利",
+"e": "1 便利",
+"n": "利 lleva 刂 (cuchillo): provecho. 理 (王+里) es razón, como en りょうり."
+},
+{
+"id": "k03",
+"t": "kanji",
+"f": "ねむい (tener sueño)\n1 眠　2 眼",
+"e": "1 眠",
+"n": "眠 = 目 + 民: ojos que se cierran. 眼 (がん) = 目 + 艮, como めがね."
+},
+{
+"id": "k04",
+"t": "kanji",
+"f": "ゆき (nieve)\n1 雪　2 電　3 雷　4 雲",
+"e": "1 雪",
+"n": "Los cuatro llevan 雨 arriba. 雪 = ヨ (nieve que se barre); 電 electricidad; 雷 trueno; 雲 nube (云)."
+},
+{
+"id": "k05",
+"t": "kanji",
+"f": "いま (ahora)\n1 今　2 令",
+"e": "1 今",
+"n": "令 solo sale en 令和 y 命令. Ahora = 今."
+},
+{
+"id": "k06",
+"t": "kanji",
+"f": "あらう (lavar)\n1 洗　2 先",
+"e": "1 洗",
+"n": "洗 lleva 氵 (agua). 先 = せん (先生, 先月)."
+},
+{
+"id": "k07",
+"t": "kanji",
+"f": "つくる (hacer) / きのう (ayer)\n1 作　2 昨",
+"e": "作=つくる, 昨=きのう",
+"n": "作 lleva 亻 (persona que hace). 昨 lleva 日 (sol, día): ayer."
+},
+{
+"id": "k08",
+"t": "kanji",
+"f": "かう (comprar) / かす (prestar)\n1 買　2 貸",
+"e": "買=かう, 貸=かす",
+"n": "Los dos llevan 貝 (dinero). 買 = 四 (red) que atrapa dinero. 貸 = 代 (en lugar de): prestar."
+},
+{
+"id": "k09",
+"t": "kanji",
+"f": "まつ (esperar) / もつ (tener, llevar)\n1 待　2 持",
+"e": "待=まつ, 持=もつ",
+"n": "待 lleva 彳 (andar, tiempo de espera). 持 lleva 扌 (mano): sostener."
+},
+{
+"id": "k10",
+"t": "kanji",
+"f": "やすむ (descansar) / からだ (cuerpo)\n1 休　2 体",
+"e": "休=やすむ, 体=からだ",
+"n": "休 = 亻 + 木: persona junto a un árbol. 体 = 亻 + 本."
+},
+{
+"id": "k11",
+"t": "kanji",
+"f": "きく (escuchar) / あいだ (entre) / あける (abrir)\n1 聞　2 間　3 開　4 問",
+"e": "聞=きく, 間=あいだ, 開=あける, 問=もん",
+"n": "Todos llevan 門. 聞 + 耳 (oreja); 間 + 日 (sol entre puertas); 開 abre la puerta; 問 + 口 (boca, pregunta)."
+},
+{
+"id": "k12",
+"t": "kanji",
+"f": "よむ (leer) / つづく (continuar) / うる (vender)\n1 読　2 続　3 売",
+"e": "読=よむ, 続=つづく, 売=うる",
+"n": "読 lleva 言 (palabra). 続 lleva 糸 (hilo continuo). 売 no lleva radical a la izquierda."
+},
+{
+"id": "k13",
+"t": "kanji",
+"f": "はたらく (trabajar) / うごく (moverse)\n1 働　2 動",
+"e": "働=はたらく, 動=うごく",
+"n": "働 = 亻 + 動: la persona que se mueve, trabaja."
+},
+{
+"id": "k14",
+"t": "kanji",
+"f": "みぎ (derecha) / いし (piedra)\n1 右　2 石",
+"e": "右=みぎ, 石=いし",
+"n": "右 empieza con el trazo ノ (la mano ナ). 石 empieza con 一 y lleva 厂 (roca)."
+},
+{
+"id": "k15",
+"t": "kanji",
+"f": "め (ojo) / しろ (blanco) / ひゃく (100) / じぶん\n1 目　2 白　3 百　4 自",
+"e": "目=め, 白=しろ, 百=ひゃく, 自=じ(ぶん)",
+"n": "白 = 日 + trazo arriba. 百 = 一 + 白. 自 = 目 + trazo arriba."
 }
 ]
 }
