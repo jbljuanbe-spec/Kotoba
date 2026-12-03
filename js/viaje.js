@@ -95,7 +95,6 @@ export async function vistaViaje(cont, avisar) {
     const nodos = enMapa.map(c => {
       const { x, y } = proyectar(c.lat, c.lon);
       const dx = c.dxEtiqueta || 0, dy = c.dyEtiqueta || 0;
-      const etiquetaY = dy >= 0 ? y + 12 + dy : y - 8 + dy;
       const sel = c.id === seleccion ? 'seleccionada' : '';
       let nucleo;
       if (c.futura) {
@@ -104,16 +103,16 @@ export async function vistaViaje(cont, avisar) {
         const halo = (c.examenDisponible || (!c.examenAprobado && !c.bloqueada))
           ? `<circle class="escala nodo-halo ${c.examenDisponible ? 'halo-examen' : ''}" data-r0="${R0}" cx="${x}" cy="${y}" r="${R0}"/>` : '';
         nucleo = `${halo}<circle class="escala nodo-forma" data-r0="${R0}" cx="${x}" cy="${y}" r="${R0}" fill="${colorCiudad(c)}"/>
-          <text class="escala nodo-emoji" data-fs="6" x="${x}" y="${y + 2.4}" font-size="6">${c.examenAprobado ? '合' : c.examenDisponible ? '試' : ''}</text>`;
+          <text class="nodo-emoji" x="${x}" y="${y}" dy="0.36em">${c.examenAprobado ? '合' : c.examenDisponible ? '試' : ''}</text>`;
       }
-      const badge = (!c.futura && c.hitos.length) ? `<text class="escala nodo-progreso" data-fs="6" x="${x}" y="${y - 9}" font-size="6">${c.superados}/${c.cupo}</text>` : '';
-      const te = c.hitos.some(h => h.needsReview) ? `<text class="escala nodo-te" data-fs="4.5" x="${x + 5.5}" y="${y - 4}" font-size="4.5">復</text>` : '';
+      const badge = (!c.futura && c.hitos.length) ? `<text class="nodo-progreso" x="${x}" y="${y}" dy="-1.15em">${c.superados}/${c.cupo}</text>` : '';
+      const te = c.hitos.some(h => h.needsReview) ? `<text class="nodo-te" x="${x}" y="${y}" dx="1.15em" dy="-0.7em">復</text>` : '';
       return `
         <g class="nodo ${sel}" data-id="${esc(c.id)}" tabindex="0" role="button"
            aria-label="${esc(c.nombre)}: ${c.futura ? 'Próximamente' : c.examenAprobado ? 'Superada' : c.examenDisponible ? 'Examen listo' : c.bloqueada ? 'Bloqueada' : 'En curso'}">
           <circle class="escala" data-r0="9" cx="${x}" cy="${y}" r="9" fill="transparent"/>
           ${nucleo}${badge}${te}
-          <text x="${x + dx}" y="${etiquetaY}" class="mapa-etiqueta ${c.futura ? 'etiqueta-futura' : ''}">${esc(c.nombre)}</text>
+          <text x="${x}" y="${y}" dx="${(dx / 10).toFixed(2)}em" dy="${(dy >= 0 ? 1.55 + dy / 10 : -1.0 + dy / 10).toFixed(2)}em" class="mapa-etiqueta ${c.futura ? 'etiqueta-futura' : ''}">${esc(c.nombre)}</text>
         </g>`;
     }).join('');
 
@@ -124,7 +123,7 @@ export async function vistaViaje(cont, avisar) {
       fujiNodo = `<g class="nodo fuji" data-id="__fuji" tabindex="0" role="button" aria-label="Monte Fuji (matices)">
         <circle class="escala" data-r0="9" cx="${x}" cy="${y}" r="9" fill="transparent"/>
         <path class="escala fuji-forma" data-tri="${x},${y}" d="${triangulo(x, y, 5.5)}" fill="${fuji.superado ? ORO : 'var(--linea)'}"/>
-        <text x="${x + (fuji.dx || 6)}" y="${y + 13}" class="mapa-etiqueta">富士</text></g>`;
+        <text x="${x}" y="${y}" dx="${((fuji.dx || 6) / 10).toFixed(2)}em" dy="1.7em" class="mapa-etiqueta">富士</text></g>`;
     }
 
     return `<svg viewBox="${VISTA}" class="mapa-svg" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Mapa del viaje por Japón">
@@ -235,7 +234,7 @@ export async function vistaViaje(cont, avisar) {
           <button class="control-mapa" id="zoom-reset" title="Ver todo Japón">⌂</button>
         </div>
         <div class="leyenda-mapa">
-          <span><i style="background:var(--acento)"></i> En curso</span>
+          <span><i style="background:linear-gradient(90deg, ${LINEAS.slice(0, 4).join(',')})"></i> En curso (color de la línea)</span>
           <span><i style="background:${AMBAR}"></i> Examen listo</span>
           <span><i style="background:${ORO}"></i> Superada</span>
           <span><i style="background:#c7c7ce"></i> Próximamente</span>
@@ -255,7 +254,15 @@ export async function vistaViaje(cont, avisar) {
   function reescalarNodos() {
     const svg = cont.querySelector('.mapa-svg');
     if (!svg) return;
-    const f = Math.max(0.28, vb[2] / base[2]); // los nodos mantienen tamaño en pantalla
+    const k = vb[2] / base[2];
+    const f = Math.max(0.28, k); // los nodos mantienen tamaño en pantalla
+    // u = unidades de mapa por píxel: textos y trazos con tamaño constante en pantalla
+    const r = svg.getBoundingClientRect();
+    const esc = r.width ? Math.min(r.width / vb[2], r.height / vb[3]) : 1;
+    svg.style.setProperty('--u', (1 / esc).toFixed(4));
+    svg.style.setProperty('--f', f.toFixed(3));
+    // doble zoom: de lejos solo el plano de líneas; de cerca, los detalles
+    svg.dataset.zoom = k > 0.55 ? 'lejos' : 'cerca';
     svg.querySelectorAll('.escala').forEach(el => {
       if (el.dataset.r0) el.setAttribute('r', (parseFloat(el.dataset.r0) * f).toFixed(2));
       else if (el.dataset.fs) el.setAttribute('font-size', (parseFloat(el.dataset.fs) * f).toFixed(2));
