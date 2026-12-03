@@ -101,7 +101,7 @@ export async function vistaKanji(cont) {
           <input type="checkbox" id="chk-temario" ${filtroTemario ? 'checked' : ''}> Solo los que ya aparecen en mis lecciones
         </label>
       </div>
-      <button class="boton boton-primario" id="btn-practicar" style="margin-bottom:18px">✍️ Practicar estos ${filtrados.length} kanji</button>
+      <button class="boton boton-primario" id="btn-practicar" style="margin-bottom:18px">Practicar estos ${filtrados.length} kanji</button>
       <div class="kanji-grid">
         ${filtrados.map(k => `
           <button class="kanji-card" data-id="${esc(k.id)}">
@@ -134,7 +134,7 @@ export async function vistaKanji(cont) {
             <button class="boton-audio" id="btn-audio-kanji" title="Oír">&#128266;</button>
           </div>
         </div>
-        ${k.mnemonico ? `<div class="kanji-mnemonico">💡 ${esc(k.mnemonico)}</div>` : ''}
+        ${k.mnemonico ? `<div class="kanji-mnemonico">${esc(k.mnemonico)}</div>` : ''}
         ${k.ejemplos.length ? `
           <h2 class="seccion-titulo">Ejemplos</h2>
           <div class="kanji-ejemplos">
@@ -276,7 +276,7 @@ export async function vistaKanji(cont) {
       cont.innerHTML = `
         <div class="zona-repaso">
           <div class="repaso-meta">
-            <span>✍️ Práctica de kanji · ${sesion.idx + 1} de ${preguntas.length}</span>
+            <span>Práctica de kanji · ${sesion.idx + 1} de ${preguntas.length}</span>
             <div class="barra-progreso"><div style="width:${(sesion.idx / preguntas.length) * 100}%"></div></div>
             <span>${sesion.aciertos} &#10003;</span>
           </div>

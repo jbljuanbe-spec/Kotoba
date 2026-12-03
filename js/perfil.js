@@ -1,6 +1,7 @@
 // 🏆 Perfil y estadísticas: nivel, racha protegida, medallas, tarjetas
 // sanguijuela, actividad y copia de seguridad. Nada de esto baja nunca.
 import { api } from './api.js';
+import { codEstacion } from './viaje.js';
 import { animar } from './lottie.js';
 
 function esc(s) {
@@ -53,17 +54,17 @@ export async function vistaPerfil(cont, avisar) {
   const ganadas = grupos.reduce((n, c) => n + c.hitos.filter(h => h.superado).length, 0);
 
   const galeria = grupos.map(ciudad => {
-    const cartas = ciudad.hitos.map(h => `
+    const cartas = ciudad.hitos.map((h, i) => `
       <div class="insignia-card ${h.superado ? 'ganada' : ''}" title="${h.superado ? esc(h.titulo || '') : 'Aún por conquistar'}">
-        <div class="insignia-medalla">${h.superado ? h.emoji : '🔒'}</div>
+        <div class="insignia-medalla"><span class="estacion-cod ${h.superado ? 'hecha' : 'cerrada'}">${codEstacion(ciudad, i)}</span></div>
         <div class="insignia-nombre">${esc(h.barrio)}</div>
         <div class="insignia-sub">${h.superado ? (h.fecha ? fechaCorta(h.fecha) : 'Conquistada') : (h.codigo || '')}</div>
       </div>`).join('');
     return `
       <div class="galeria-ciudad">
         <div class="galeria-ciudad-cab">
-          <span>${ciudad.examenAprobado ? '🏯' : ciudad.emoji} <b>${esc(ciudad.nombre)}</b> <span lang="ja" style="color:var(--tinta-tenue)">${esc(ciudad.kanji)}</span></span>
-          ${ciudad.examenAprobado ? '<span class="chip chip-superada">★ Superada</span>' : ''}
+          <span><b>${esc(ciudad.nombre)}</b> <span lang="ja" style="color:var(--tinta-tenue)">${esc(ciudad.kanji)}</span></span>
+          ${ciudad.examenAprobado ? '<span class="chip chip-superada">Superada</span>' : ''}
         </div>
         <div class="galeria-insignias">${cartas}</div>
       </div>`;
@@ -84,7 +85,7 @@ export async function vistaPerfil(cont, avisar) {
   const hitosHechos = ciudadActual ? ciudadActual.hitos.filter(h => h.superado).length : 0;
   const misiones = `
     <a class="mision-card" href="#repaso">
-      <div class="mision-emoji">🈺</div>
+      <div class="mision-emoji"><span class="estacion-cod kanji" lang="ja">旅</span></div>
       <div class="mision-cuerpo">
         <b>Repaso diario</b>
         <span>${pendientes > 0 ? `${pendientes} tarjeta${pendientes === 1 ? '' : 's'} esperándote` : 'Todo al día, ¡bien!'}</span>
@@ -93,7 +94,7 @@ export async function vistaPerfil(cont, avisar) {
     </a>
     ${ciudadActual ? `
     <a class="mision-card" href="#lecciones">
-      <div class="mision-emoji">${ciudadActual.examenAprobado ? '🏯' : ciudadActual.emoji}</div>
+      <div class="mision-emoji"><span class="estacion-cod ${ciudadActual.examenAprobado ? 'hecha' : ''}">${esc(ciudadActual.nombre.trim()[0].toUpperCase())}</span></div>
       <div class="mision-cuerpo">
         <b>Sigue en ${esc(ciudadActual.nombre)}</b>
         <span>${hitosHechos} de ${hitosCiudad} barrios conquistados</span>
@@ -114,7 +115,7 @@ export async function vistaPerfil(cont, avisar) {
           <circle class="anillo-fill" cx="${CX}" cy="${CY}" r="${RAD}"
                   stroke-dasharray="${CIRC.toFixed(1)}" stroke-dashoffset="${offset.toFixed(1)}"></circle>
           <circle class="anillo-punta" cx="${mkx.toFixed(1)}" cy="${mky.toFixed(1)}" r="7.5"></circle>
-          <text class="anillo-hoja" x="${mkx.toFixed(1)}" y="${(mky + 3.4).toFixed(1)}" text-anchor="middle">🍃</text>
+          <text class="anillo-hoja" x="${mkx.toFixed(1)}" y="${(mky + 3.4).toFixed(1)}" text-anchor="middle"></text>
         </svg>
         <div class="hero-centro">
           <span class="hero-pre">Has estudiado</span>
@@ -124,7 +125,7 @@ export async function vistaPerfil(cont, avisar) {
       </div>
     </section>
 
-    <h2 class="seccion-titulo">🎌 Misiones</h2>
+    <h2 class="seccion-titulo">Misiones</h2>
     <div class="misiones-rejilla">${misiones}</div>
 
     <div class="rejilla-stats">
@@ -139,12 +140,12 @@ export async function vistaPerfil(cont, avisar) {
         <div class="barra-nivel"><div style="width:${Math.round(nivel.haciaSiguiente * 100)}%"></div></div>
       </div>
       <div class="stat-caja">
-        <b>${racha} ${racha === 1 ? 'día' : 'días'} 🔥</b>
+        <b>${racha} ${racha === 1 ? 'día' : 'días'} </b>
         <span>racha de estudio</span>
-        <div class="stat-detalle">❄️ ${juego.congeladores} ${juego.congeladores === 1 ? 'congelador' : 'congeladores'} (1 cada 4 días activos, máx. 4): se usan solos en días sin actividad</div>
+        <div class="stat-detalle">${juego.congeladores} ${juego.congeladores === 1 ? 'congelador' : 'congeladores'} (1 cada 4 días activos, máx. 4): se usan solos en días sin actividad</div>
       </div>
       <div class="stat-caja">
-        <b>🎫 ${juego.billetes}</b>
+        <b>${juego.billetes}</b>
         <span>billetes de Shinkansen</span>
         <div class="stat-detalle">Se ganan superando y conquistando ciudades</div>
       </div>
@@ -155,10 +156,10 @@ export async function vistaPerfil(cont, avisar) {
       </div>
     </div>
 
-    <h2 class="seccion-titulo">🏅 Insignias locales <small>${ganadas} de ${totalHitos} conquistadas · una por hito superado</small></h2>
+    <h2 class="seccion-titulo">Insignias locales <small>${ganadas} de ${totalHitos} conquistadas · una por hito superado</small></h2>
     ${galeria}
 
-    <h2 class="seccion-titulo">🩸 Tarjetas sanguijuela <small>las que más se te resisten</small></h2>
+    <h2 class="seccion-titulo">Tarjetas sanguijuela <small>las que más se te resisten</small></h2>
     <div class="stat-caja">${filasSanguijuelas}</div>
 
     <h2 class="seccion-titulo">Actividad de los últimos 14 días</h2>

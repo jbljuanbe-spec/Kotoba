@@ -1,5 +1,5 @@
-// Enrutado por hash + arranque. Cuatro pestañas independientes:
-// El Viaje (mapa), Lecciones (teoría + ejercicios), Repaso (SRS) y Perfil.
+// Enrutado por hash + arranque. Cinco pestañas: Hoy (repaso), El Viaje (mapa),
+// Lecciones, Practicar (vocabulario, kanji, shadowing) y Perfil.
 import { api } from './api.js';
 import { vistaRepaso } from './review.js';
 import { vistaLecciones } from './lecciones.js';
@@ -8,6 +8,7 @@ import { vistaPerfil } from './perfil.js';
 import { vistaVocabulario } from './vocabulario.js';
 import { vistaShadowing } from './shadowing.js';
 import { vistaKanji } from './kanji.js';
+import { vistaHoy, vistaPracticar } from './hoy.js';
 
 const vista = document.getElementById('vista');
 const badge = document.getElementById('badge-pendientes');
@@ -25,12 +26,14 @@ async function refrescarBadge() {
   try {
     const { resumen } = await api.estado();
     const n = resumen.pendientesAhora + resumen.nuevas;
-    badge.textContent = n > 99 ? '99+' : n;
+    badge.textContent = n > 999 ? '999+' : n;
     badge.classList.toggle('oculto', n === 0);
   } catch { /* sin red no pasa nada */ }
 }
 
 const RUTAS = {
+  hoy: () => vistaHoy(vista),
+  practicar: () => vistaPracticar(vista),
   viaje: () => vistaViaje(vista, avisar),
   lecciones: () => vistaLecciones(vista, avisar, refrescarBadge),
   vocabulario: () => vistaVocabulario(vista, avisar, refrescarBadge),
@@ -41,14 +44,20 @@ const RUTAS = {
 };
 
 // Rutas antiguas que siguen funcionando.
+// Pestaña de la barra que queda marcada en cada ruta.
+const PESTANA = { repaso: 'hoy', vocabulario: 'practicar', shadowing: 'practicar', kanji: 'practicar' };
 const ALIAS = { progreso: 'viaje', biblioteca: 'lecciones', ejercicios: 'lecciones' };
 
 function enrutar() {
-  let nombre = (location.hash || '#viaje').slice(1);
+  let nombre = (location.hash || '#hoy').slice(1);
   if (ALIAS[nombre]) nombre = ALIAS[nombre];
-  const render = RUTAS[nombre] || RUTAS.viaje;
+  if (!RUTAS[nombre]) nombre = 'hoy';
+  const render = RUTAS[nombre];
+  const pestana = PESTANA[nombre] || nombre;
   document.querySelectorAll('.navegacion a').forEach(a => {
-    a.classList.toggle('activa', a.dataset.vista === (RUTAS[nombre] ? nombre : 'viaje'));
+    const activa = a.dataset.vista === pestana;
+    a.classList.toggle('activa', activa);
+    if (activa) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
   });
   render().catch(e => {
     vista.innerHTML = `<p class="vista-sub">Algo ha fallado: ${e.message}. Recarga la página o revisa tu conexión.</p>`;

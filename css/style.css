@@ -1,24 +1,26 @@
 /* ---------- Base ---------- */
 :root {
-  --fondo: #f5f5f3;
-  --superficie: #ffffff;
-  --tinta: #1d1d20;
-  --tinta-suave: #5b5b63;
-  --tinta-tenue: #9a9aa2;
-  --borde: #e4e4e1;
-  --acento: #414f96;
-  --acento-oscuro: #333f7a;
-  --acento-claro: #eceef8;
+  /* Papel, tinta, sello bermellón (hanko) y azul de línea de metro */
+  --fondo: #f3eee3;
+  --superficie: #fbf8f1;
+  --tinta: #1a1816;
+  --tinta-suave: #55504a;
+  --tinta-tenue: #6f685e;
+  --borde: #d9d1c0;
+  --acento: #c23a2b;
+  --acento-oscuro: #9f2c20;
+  --acento-claro: #f3dcd5;
+  --linea: #1f4e79;
   --exito: #2f7d54;
-  --exito-fondo: #e9f4ee;
-  --error: #b04a3f;
-  --error-fondo: #f9edeb;
+  --exito-fondo: #e6f0e8;
+  --error: #8f2a1f;
+  --error-fondo: #f6e5df;
   --ambar: #a3721c;
-  --ambar-fondo: #faf3e3;
-  --radio: 14px;
-  --sombra: 0 1px 2px rgba(29, 29, 32, 0.05), 0 4px 16px rgba(29, 29, 32, 0.06);
-  --fuente-ui: 'Outfit', system-ui, sans-serif;
-  --fuente-jp: 'Noto Sans JP', 'Hiragino Sans', 'Yu Gothic', sans-serif;
+  --ambar-fondo: #f8f0dc;
+  --radio: 8px;
+  --sombra: 0 1px 0 rgba(26, 24, 22, 0.1);
+  --fuente-ui: 'Zen Kaku Gothic New', 'Noto Sans JP', system-ui, sans-serif;
+  --fuente-jp: 'Zen Kaku Gothic New', 'Noto Sans JP', 'Hiragino Sans', 'Yu Gothic', sans-serif;
   --fuente-kanji: 'Klee One', 'Noto Sans JP', sans-serif;
 }
 
@@ -1935,4 +1937,150 @@ input { font-family: inherit; }
 
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
+}
+
+
+/* =====================================================================
+   Mundo visual: señalética de metro sobre papel y tinta.
+   Tinta = acciones y estructura. Bermellón = hecho / activo.
+   Azul de línea = "estás aquí". Los kanji son los iconos.
+   ===================================================================== */
+html { scrollbar-color: var(--tinta-tenue) var(--fondo); }
+::selection { background: var(--acento); color: var(--superficie); }
+:focus-visible { outline: 3px solid var(--linea); outline-offset: 2px; }
+input, textarea { caret-color: var(--acento); }
+h1, h2 { text-wrap: balance; }
+
+.cabecera { background: var(--superficie); border-bottom: 3px solid var(--tinta); }
+.marca-nombre { font-weight: 900; font-size: 0.95rem; letter-spacing: 0.08em; text-transform: uppercase; }
+.vista-titulo { font-size: 2rem; font-weight: 900; line-height: 1.15; letter-spacing: 0; }
+.vista-sub { max-width: 62ch; }
+.seccion-titulo { font-weight: 900; }
+
+.boton { border-radius: 6px; font-weight: 700; text-decoration: none; }
+.boton-primario { background: var(--tinta); color: var(--superficie); }
+.boton-primario:hover { background: var(--acento); }
+.boton-secundario { background: transparent; border: 2px solid var(--tinta); color: var(--tinta); }
+.boton-secundario:hover { background: var(--tinta); color: var(--superficie); }
+
+/* ---------- Navegación ---------- */
+.navegacion { gap: 2px; }
+.navegacion a { color: var(--tinta); font-weight: 700; font-size: 0.9rem; border-radius: 6px; position: relative; }
+.navegacion a:hover { background: var(--fondo); }
+.navegacion a.activa { background: transparent; color: var(--tinta); }
+.nav-sello {
+  display: inline-grid; place-items: center; width: 26px; height: 26px;
+  border: 2px solid var(--tinta); border-radius: 50%;
+  font-family: var(--fuente-kanji); font-size: 0.95rem; font-weight: 600; line-height: 1;
+}
+.navegacion a.activa .nav-sello { background: var(--acento); border-color: var(--acento); color: var(--superficie); }
+.badge { font-variant-numeric: tabular-nums; font-weight: 700; }
+
+/* ---------- Estación (código de barrio) ---------- */
+.estacion-cod {
+  display: inline-grid; place-items: center; flex-shrink: 0;
+  min-width: 28px; height: 28px; padding: 0 5px;
+  border: 2px solid var(--tinta); border-radius: 14px;
+  background: var(--superficie); color: var(--tinta);
+  font-size: 0.7rem; font-weight: 900; line-height: 1; font-variant-numeric: tabular-nums;
+}
+.estacion-cod.hecha { background: var(--acento); border-color: var(--acento); color: var(--superficie); }
+.estacion-cod.actual { border: 3px solid var(--linea); color: var(--linea); }
+.estacion-cod.cerrada { border-style: dashed; border-color: var(--tinta-tenue); color: var(--tinta-tenue); }
+.estacion-cod.kanji { font-family: var(--fuente-kanji); font-size: 1rem; font-weight: 600; }
+.panel-cab .estacion-cod { min-width: 40px; height: 40px; border-radius: 20px; font-size: 1rem; }
+
+/* ---------- Plano de línea (Tu recorrido) ---------- */
+.linea-tren { border: 2px solid var(--tinta); }
+.linea-tren-cab b { font-weight: 900; }
+.linea-tren-pista {
+  gap: 0; padding-bottom: 8px; scroll-snap-type: x proximity;
+  /* sombras laterales solo donde queda más por desplazar */
+  background:
+    linear-gradient(90deg, var(--superficie), var(--superficie)) left center / 24px 100% no-repeat local,
+    linear-gradient(270deg, var(--superficie), var(--superficie)) right center / 24px 100% no-repeat local,
+    linear-gradient(90deg, rgba(26, 24, 22, 0.2), transparent) left center / 14px 100% no-repeat scroll,
+    linear-gradient(270deg, rgba(26, 24, 22, 0.2), transparent) right center / 14px 100% no-repeat scroll;
+}
+.tren-ciudad { border: none; background: none; padding: 0; scroll-snap-align: start; }
+.tren-ciudad.conq { background: none; }
+.tren-ciudad.futuro-bloque { opacity: 1; border: none; }
+.tren-ciudad-nombre { font-size: 0.72rem; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase; margin: 0 0 6px 4px; }
+.tren-ciudad.conq .tren-ciudad-nombre { color: var(--acento); }
+.tren-paradas { position: relative; gap: 0; }
+.tren-paradas::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 15px; height: 4px; background: var(--tinta);
+}
+.tren-ciudad.conq .tren-paradas::before { background: var(--acento); }
+.tren-ciudad:first-child .tren-paradas::before { left: 34px; }
+.futuro-bloque .tren-paradas::before {
+  right: 34px; background: repeating-linear-gradient(90deg, var(--tinta-tenue) 0 6px, transparent 6px 12px);
+}
+.tren-flecha { display: none; }
+.parada-tren, .parada-tren.hecha, .parada-tren.actual {
+  position: relative; background: none; border: none; box-shadow: none;
+  width: 68px; min-width: 68px; max-width: 68px; padding: 4px 0 0; gap: 4px;
+}
+.parada-tren:hover { transform: none; }
+.parada-tren:hover .estacion-cod { border-color: var(--acento); }
+.parada-tren.cerrada, .parada-tren.futura { opacity: 1; border-style: solid; }
+.parada-tren .pt-nombre { padding: 0 3px; }
+
+/* ---------- Andén (Hoy / Practicar) ---------- */
+.anden { max-width: 640px; border: 2px solid var(--tinta); border-radius: var(--radio); background: var(--superficie); overflow: hidden; }
+.salida { display: flex; align-items: center; gap: 14px; padding: 14px 16px; color: inherit; text-decoration: none; }
+.salida + .salida { border-top: 2px solid var(--tinta); }
+.salida .estacion-cod { min-width: 40px; height: 40px; border-radius: 20px; font-size: 0.85rem; }
+.salida .estacion-cod.kanji { font-size: 1.35rem; }
+.salida-texto { flex: 1; min-width: 0; }
+.salida-texto b { display: block; font-size: 1.05rem; font-weight: 900; }
+.salida-texto span { display: block; color: var(--tinta-suave); font-size: 0.88rem; }
+.salida .boton { flex-shrink: 0; }
+.salida-enlace:hover { background: var(--fondo); }
+.salida-principal { background: var(--tinta); color: var(--superficie); }
+.salida-principal .salida-texto span { color: #d8d0bd; }
+.salida-principal .estacion-cod { background: var(--acento); border-color: var(--acento); color: var(--superficie); }
+.salida-principal .boton-primario { background: var(--superficie); color: var(--tinta); }
+.salida-principal .boton-primario:hover { background: var(--acento); color: var(--superficie); }
+
+/* ---------- Panel de ciudad ---------- */
+.hito-fila.superado { border-color: #e0b3a8; background: #faeee9; }
+
+/* ---------- Mapa: papel y tinta ---------- */
+.mapa-full .caja-mapa { background: #d9e1dd; }
+.pref { fill: #f8f4e8; stroke: #a9a08d; stroke-width: 0.45; }
+.pref:hover { fill: #efe8d6; }
+.pref-progreso { fill: #f0d9cf; }
+.pref-progreso:hover { fill: #ebcdbf; }
+.pref-conquistada { fill: #e8a99b; stroke: var(--acento); }
+.pref-conquistada:hover { fill: #e39a8a; }
+.via-base { stroke: var(--tinta); opacity: 0.35; }
+.via-progreso, .via-progreso-fija { stroke: var(--acento); }
+.halo-examen { fill: var(--acento) !important; }
+.nodo .nodo-forma { stroke: var(--superficie); }
+.mapa-etiqueta { fill: var(--tinta); font-weight: 700; }
+.nodo-emoji { font-family: var(--fuente-kanji); }
+.nodo-te { fill: var(--acento); font-family: var(--fuente-kanji); font-weight: 700; }
+
+/* ---------- Móvil: barra inferior de 5 pestañas ---------- */
+@media (max-width: 720px) {
+  .cabecera-inner { flex-direction: row; justify-content: flex-start; min-height: 48px; padding: 8px 16px; }
+  .marca-nombre { display: inline; }
+  .navegacion {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; width: auto;
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; justify-content: stretch;
+    background: var(--superficie); border-top: 3px solid var(--tinta);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .navegacion a {
+    flex-direction: column; justify-content: center; gap: 3px; min-height: 56px;
+    padding: 8px 0 7px; font-size: 0.7rem; border-radius: 0;
+  }
+  .navegacion a .badge { position: absolute; top: 3px; left: calc(50% + 8px); padding: 0 5px; min-width: 18px; font-size: 0.65rem; }
+  .vista { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+  .toast { bottom: calc(78px + env(safe-area-inset-bottom)); }
+  .mapa-svg { height: min(56vh, 480px); }
+  .vista-titulo { font-size: 1.75rem; }
+  .hito-fila { flex-wrap: wrap; }
+  .hito-acciones { flex-basis: 100%; padding-left: 42px; }
 }

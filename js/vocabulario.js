@@ -29,12 +29,12 @@ export async function vistaVocabulario(cont, avisar, refrescarBadge) {
   function pintarInicio() {
     if (!cartas.length) {
       cont.innerHTML = `
-        <h1 class="vista-titulo">📇 Vocabulario</h1>
+        <h1 class="vista-titulo">Vocabulario</h1>
         <p class="vista-sub">Gimnasio de japonés. 30 palabras nuevas cada día, en series de 10.</p>
         <div class="tarjeta" style="text-align:center">
           <div class="fin-kanji" lang="ja">満点</div>
           <h2>¡No quedan palabras nuevas!</h2>
-          <p class="vista-sub" style="margin-top:6px">Has abierto todo el vocabulario disponible. Consolídalo en <b>⚔️ Repaso</b>; cuando se añada contenido nuevo, volverá a llenarse.</p>
+          <p class="vista-sub" style="margin-top:6px">Has abierto todo el vocabulario disponible. Consolídalo en <b>Repaso</b>; cuando se añada contenido nuevo, volverá a llenarse.</p>
         </div>`;
       return;
     }
@@ -44,7 +44,7 @@ export async function vistaVocabulario(cont, avisar, refrescarBadge) {
       const desde = i * 10 + 1, hasta = i * 10 + grupo.length;
       return `
         <div class="gym-serie ${done ? 'hecha' : ''}">
-          <div class="gym-serie-num">${done ? '✅' : i + 1}</div>
+          <div class="gym-serie-num">${done ? '✓' : i + 1}</div>
           <div class="gym-serie-cuerpo">
             <b>Serie ${i + 1}</b>
             <span>Palabras ${desde}–${hasta}${done ? ' · completada' : ''}</span>
@@ -53,11 +53,11 @@ export async function vistaVocabulario(cont, avisar, refrescarBadge) {
         </div>`;
     }).join('');
     cont.innerHTML = `
-      <h1 class="vista-titulo">📇 Vocabulario</h1>
+      <h1 class="vista-titulo">Vocabulario</h1>
       <p class="vista-sub">Gimnasio de japonés: <b>${cartas.length} palabras nuevas hoy</b> en ${series.length} serie${series.length === 1 ? '' : 's'} de 10. Se renueva cada día. Quedan ${restantesNuevas} palabras nuevas por descubrir.</p>
       <div class="gym-progreso"><div class="gym-progreso-barra"><div style="width:${(hechas / series.length) * 100}%"></div></div><span>${hechas} de ${series.length} series hoy</span></div>
       <div class="gym-series">${tarjetas}</div>
-      ${hechas === series.length ? '<div class="aviso-nivel" style="margin-top:20px">🏆 ¡Entrenamiento del día completado! Vuelve mañana por 30 nuevas.</div>' : ''}`;
+      ${hechas === series.length ? '<div class="aviso-nivel" style="margin-top:20px">¡Entrenamiento del día completado! Vuelve mañana por 30 nuevas.</div>' : ''}`;
     cont.querySelectorAll('.btn-serie').forEach(b => b.onclick = () => entrenarSerie(+b.dataset.i));
   }
 
@@ -75,7 +75,7 @@ export async function vistaVocabulario(cont, avisar, refrescarBadge) {
       cont.innerHTML = `
         <div class="zona-repaso">
           <div class="repaso-meta">
-            <span>💪 Serie ${idx + 1} · Aprende ${pos + 1}/${grupo.length}</span>
+            <span>Serie ${idx + 1} · Aprende ${pos + 1}/${grupo.length}</span>
             <div class="barra-progreso"><div style="width:${(pos / grupo.length) * 100}%"></div></div>
             <button class="boton-enlace" id="btn-salir-gym">Salir</button>
           </div>
@@ -108,7 +108,7 @@ export async function vistaVocabulario(cont, avisar, refrescarBadge) {
         cont.innerHTML = `
           <div class="zona-repaso">
             <div class="repaso-meta">
-              <span>🏋️ Serie ${idx + 1} · Entrena</span>
+              <span>Serie ${idx + 1} · Entrena</span>
               <div class="barra-progreso"><div style="width:${(clavadas / total) * 100}%"></div></div>
               <button class="boton-enlace" id="btn-salir-gym">Salir</button>
             </div>
@@ -129,8 +129,8 @@ export async function vistaVocabulario(cont, avisar, refrescarBadge) {
           cont.querySelector('#revelado').classList.remove('oculto');
           hablar(c.reading || c.kanji);
           cont.querySelector('#zona-acc').innerHTML = `
-            <button class="boton boton-secundario" id="btn-repasar">🔁 Repasar</button>
-            <button class="boton boton-exito" id="btn-sabia">✅ La sabía</button>`;
+            <button class="boton boton-secundario" id="btn-repasar">Repasar</button>
+            <button class="boton boton-exito" id="btn-sabia">La sabía</button>`;
           cont.querySelector('#btn-repasar').onclick = () => { cola.push(cola.shift()); siguiente(); };
           cont.querySelector('#btn-sabia').onclick = async () => {
             cola.shift(); clavadas++;
@@ -145,7 +145,7 @@ export async function vistaVocabulario(cont, avisar, refrescarBadge) {
         cont.innerHTML = `
           <div class="zona-repaso"><div class="tarjeta fin-sesion" style="text-align:center">
             <div class="fin-kanji" lang="ja">合格</div>
-            <h2>💪 Serie ${idx + 1} completada</h2>
+            <h2>Serie ${idx + 1} completada</h2>
             <p class="vista-sub" style="margin-top:6px">${total} palabras entrenadas y metidas en tu repaso. No se te olvidarán si sigues repasando.</p>
             <div class="fila-botones" style="justify-content:center">
               <button class="boton boton-primario" id="btn-seguir">Seguir</button>

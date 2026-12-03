@@ -190,7 +190,7 @@ export async function vistaRepaso(cont, refrescarBadge) {
     const pct = total ? Math.round((sesion.aciertos / total) * 100) : 0;
 
     const nivelHtml = sesion.nivelNuevo ? `
-      <div class="aviso-nivel">🎉 ¡Nivel ${sesion.nivelNuevo.nivel}! Ahora eres <b>${esc(sesion.nivelNuevo.titulo)}</b> <span lang="ja">${esc(sesion.nivelNuevo.kanji)}</span></div>` : '';
+      <div class="aviso-nivel">¡Nivel ${sesion.nivelNuevo.nivel}! Ahora eres <b>${esc(sesion.nivelNuevo.titulo)}</b> <span lang="ja">${esc(sesion.nivelNuevo.kanji)}</span></div>` : '';
 
 
     const insigniasHtml = sesion.insignias.length ? `

@@ -3,6 +3,7 @@
 // ciudad se hace su EXAMEN acumulativo (>=80%) para el billete de Shinkansen.
 // Toda la estructura (ciudad, barrio, emoji, título) viene del JSON vía el motor.
 import { api } from './api.js';
+import { codEstacion } from './viaje.js';
 import { hablar } from './tts.js';
 import { comprobarJapones, comprobarEspanol, comprobarTraduccion, romajiAHiragana, contieneJapones } from './kana.js';
 import { hayReconocimiento, escuchar } from './voz.js';
@@ -43,18 +44,18 @@ export async function vistaLecciones(cont, avisar, refrescarBadge) {
   function chipEstado(h) {
     if (h.superado) return '<span class="chip chip-superada">✓ Conquistado</span>';
     if (h.estado === 'ACTIVE') return '<span class="chip chip-activa">Disponible</span>';
-    return '<span class="chip">🔒 Bloqueado</span>';
+    return '<span class="chip">Bloqueado</span>';
   }
 
-  function filaHito(h) {
+  function filaHito(h, i = 0, c = null) {
     const bloqueada = h.estado === 'LOCKED';
     return `
       <div class="fila-leccion-tema ${bloqueada ? 'bloqueada' : ''}" data-codigo="${esc(h.codigo)}">
-        <span class="hito-emoji-grande">${bloqueada ? '🔒' : h.emoji}</span>
+        <span class="estacion-cod ${h.superado ? 'hecha' : bloqueada ? 'cerrada' : 'actual'}">${c ? codEstacion(c, i) : 'G'}</span>
         <div class="leccion-titulo-fila">
           <b>${esc(h.barrio)}</b>
-          <div class="carta-ciudad-leccion">${esc(h.codigo)} · ${esc(h.titulo)} · ${h.stats.total} tarjetas${h.needsReview ? ' · 🍵 repasos' : ''}</div>
-          ${h.superado ? `<div class="hito-logro" style="color:var(--ambar)">🏅 ${esc(h.barrio)}</div>` : ''}
+          <div class="carta-ciudad-leccion">${esc(h.codigo)} · ${esc(h.titulo)} · ${h.stats.total} tarjetas${h.needsReview ? ' · repasos' : ''}</div>
+          ${h.superado ? `<div class="hito-logro" style="color:var(--ambar)">${esc(h.barrio)}</div>` : ''}
         </div>
         ${chipEstado(h)}
         <div class="fila-botones" style="margin:0">
@@ -68,26 +69,26 @@ export async function vistaLecciones(cont, avisar, refrescarBadge) {
   function pintarLista() {
     const grupos = ciudades.map(c => {
       const examen = c.examenAprobado
-        ? '<span class="chip chip-superada">★ Superada</span>'
+        ? '<span class="chip chip-superada">Superada</span>'
         : c.examenDisponible
-          ? `<button class="boton boton-primario btn-examen" data-ciudad="${esc(c.id)}" style="padding:6px 12px;font-size:0.82rem">🎫 Examen de ciudad</button>`
+          ? `<button class="boton boton-primario btn-examen" data-ciudad="${esc(c.id)}" style="padding:6px 12px;font-size:0.82rem">Examen de ciudad</button>`
           : '';
       return `
         <div class="grupo-ciudad">
           <div class="grupo-ciudad-cab">
-            <span class="carta-ciudad-emoji">${c.examenAprobado ? '🏯' : c.emoji}</span>
+            <span class="estacion-cod ${c.examenAprobado ? 'hecha' : ''}">${esc(c.nombre.trim()[0].toUpperCase())}</span>
             <div>
               <b>${esc(c.nombre)} <span lang="ja">${esc(c.kanji)}</span></b> ${examen}
               <div class="carta-ciudad-leccion">${esc(c.pref || '')} · ${esc(c.region)} · ${c.superados}/${c.cupo} barrios</div>
             </div>
           </div>
-          <div class="lista-temario">${c.hitos.map(filaHito).join('')}</div>
+          <div class="lista-temario">${c.hitos.map((h, i) => filaHito(h, i, c)).join('')}</div>
         </div>`;
     }).join('');
 
     const fujiHtml = fuji ? `
       <div class="grupo-ciudad">
-        <div class="grupo-ciudad-cab"><span class="carta-ciudad-emoji">${fuji.emoji}</span>
+        <div class="grupo-ciudad-cab"><span class="estacion-cod kanji" lang="ja">富</span>
           <div><b>${esc(fuji.barrio)} <span lang="ja">${esc(fuji.kanji)}</span></b>
           <div class="carta-ciudad-leccion">Hito transversal · matices de varias lecciones</div></div></div>
         <div class="lista-temario">${filaHito(hitoDe.General)}</div>
@@ -95,7 +96,7 @@ export async function vistaLecciones(cont, avisar, refrescarBadge) {
 
     const fut = futuras.map(c => `
       <div class="fila-leccion-tema futura">
-        <span class="hito-emoji-grande">${c.emoji}</span>
+        <span class="estacion-cod cerrada">${esc(c.nombre.trim()[0].toUpperCase())}</span>
         <div class="leccion-titulo-fila"><b>${esc(c.nombre)} <span lang="ja" style="font-weight:500">${esc(c.kanji)}</span></b>
           <div class="carta-ciudad-leccion">${esc(c.pref || '')} · ${esc(c.region)} · aún sin contenido</div></div>
         <span class="chip chip-futura">Próximamente</span>
@@ -104,7 +105,7 @@ export async function vistaLecciones(cont, avisar, refrescarBadge) {
     cont.innerHTML = `
       <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:16px; flex-wrap:wrap">
         <div>
-          <h1 class="vista-titulo">📖 Lecciones</h1>
+          <h1 class="vista-titulo">Lecciones</h1>
           <p class="vista-sub">Temario por ciudad. Cada lección es un barrio: aprueba sus ejercicios (${Math.round(UMBRAL * 100)}%) para su insignia, y el examen de ciudad para el billete de Shinkansen.</p>
         </div>
         <button class="boton boton-secundario" id="btn-importar">Actualizar contenido</button>
@@ -139,7 +140,7 @@ export async function vistaLecciones(cont, avisar, refrescarBadge) {
     const puntos = puntosDe(codigo);
     cont.innerHTML = `
       <button class="boton boton-secundario" id="btn-volver" style="margin-bottom:16px">← Volver a la lección</button>
-      <h1 class="vista-titulo">📚 Gramática · ${esc(h.barrio)}</h1>
+      <h1 class="vista-titulo">Gramática · ${esc(h.barrio)}</h1>
       <p class="vista-sub">${esc(h.codigo)} · ${esc(h.titulo)}. ${puntos.length} punto${puntos.length === 1 ? '' : 's'} para estudiar de uno en uno.</p>
       <div class="gram-indice">
         ${puntos.map((pt, i) => `
@@ -201,14 +202,14 @@ export async function vistaLecciones(cont, avisar, refrescarBadge) {
 
         ${(pt.avisos || []).length ? `
           <h2 class="seccion-titulo">Ojo con esto</h2>
-          ${pt.avisos.map(a => `<div class="gram-aviso">⚠️ ${esc(a)}</div>`).join('')}` : ''}
+          ${pt.avisos.map(a => `<div class="gram-aviso">${esc(a)}</div>`).join('')}` : ''}
 
         <div class="gram-nav">
           <button class="boton boton-secundario" id="btn-ant" ${i === 0 ? 'disabled' : ''}>← Anterior</button>
           <span class="gram-nav-pos">${i + 1} de ${puntos.length}</span>
           ${i < puntos.length - 1
             ? '<button class="boton boton-primario" id="btn-sig">Siguiente →</button>'
-            : '<button class="boton boton-primario" id="btn-a-ejercicios">⚡ A los ejercicios</button>'}
+            : '<button class="boton boton-primario" id="btn-a-ejercicios">A los ejercicios</button>'}
         </div>
       </div>`;
     cont.querySelector('#btn-indice').onclick = () => pintarGramatica(codigo);
@@ -231,11 +232,11 @@ export async function vistaLecciones(cont, avisar, refrescarBadge) {
     const conjugacion = tarjetas.filter(t => t.tipo === 'conj');
     cont.innerHTML = `
       <button class="boton boton-secundario" id="btn-volver" style="margin-bottom:16px">← Todas las lecciones</button>
-      <h1 class="vista-titulo">${h.emoji} ${esc(h.barrio)}</h1>
+      <h1 class="vista-titulo">${esc(h.barrio)}</h1>
       <p class="vista-sub">${esc(h.codigo)} · ${esc(h.titulo)} · ${esc(h.ciudad.nombre)}. Cuando la tengas fresca, supera sus ejercicios.</p>
       <div class="fila-botones" style="margin-bottom:20px">
-        ${puntosDe(codigo).length ? `<button class="boton boton-primario" id="btn-gramatica">📚 Estudiar la gramática <small>(${puntosDe(codigo).length})</small></button>` : ''}
-        ${h.estado === 'LOCKED' ? '' : `<button class="boton ${puntosDe(codigo).length ? 'boton-secundario' : 'boton-primario'}" id="btn-a-practica">⚡ Hacer los ejercicios</button>`}
+        ${puntosDe(codigo).length ? `<button class="boton boton-primario" id="btn-gramatica">Estudiar la gramática <small>(${puntosDe(codigo).length})</small></button>` : ''}
+        ${h.estado === 'LOCKED' ? '' : `<button class="boton ${puntosDe(codigo).length ? 'boton-secundario' : 'boton-primario'}" id="btn-a-practica">Hacer los ejercicios</button>`}
       </div>
       ${vocab.length ? `
         <h2 class="seccion-titulo">Vocabulario <small>${vocab.length}</small></h2>
@@ -352,7 +353,7 @@ export async function vistaLecciones(cont, avisar, refrescarBadge) {
   // ---------- Motor de ejercicios (lección suelta o examen de ciudad) ----------
   function pintarPractica(codigos, opts = {}) {
     const examen = opts.modo === 'examen';
-    const cabecera = examen ? `🎫 Examen de ${opts.ciudad.nombre}` : `${hitoDe[codigos[0]].emoji} ${hitoDe[codigos[0]].barrio}`;
+    const cabecera = examen ? `Examen de ${opts.ciudad.nombre}` : hitoDe[codigos[0]].barrio;
     const items = construirItems(codigos, opts.objetivo || 10, examen);
     if (!items.length) { avisar('Aún no hay ejercicios para esto.'); return pintarLista(); }
     const sesion = { idx: 0, aciertos: 0 };
@@ -508,7 +509,7 @@ export async function vistaLecciones(cont, avisar, refrescarBadge) {
         marco(`<div class="tarjeta-chips"><span class="chip chip-tipo-grammar">Producción larga</span></div>
           <p class="tarjeta-instruccion">Escribe tu propia respuesta en japonés. No hay una única correcta: al comprobar verás un ejemplo de referencia.</p>
           <p class="tarjeta-prompt">${esc(t.prompt)}</p>
-          ${t.puntos && t.puntos.length ? `<p class="trad-ejercicio">💡 Usa: <span lang="ja">${t.puntos.map(esc).join(' · ')}</span></p>` : ''}
+          ${t.puntos && t.puntos.length ? `<p class="trad-ejercicio">Usa: <span lang="ja">${t.puntos.map(esc).join(' · ')}</span></p>` : ''}
           <textarea class="campo-respuesta campo-respuesta-largo" id="respuesta" lang="ja" rows="3" placeholder="日本語で書いてみて..."></textarea>
           <div class="fila-botones"><button class="boton boton-primario" id="btn-comprobar">Comprobar</button></div>`);
         const ta = cont.querySelector('#respuesta'); ta.focus();
@@ -528,7 +529,7 @@ export async function vistaLecciones(cont, avisar, refrescarBadge) {
         marco(`<div class="tarjeta-chips"><span class="chip chip-tipo-grammar">Escribe la frase</span></div>
           <p class="tarjeta-instruccion">Escribe la frase entera en japonés (vale kana, kanji o romaji)</p>
           <p class="tarjeta-prompt">${esc(t.es)}</p>
-          ${t.pista ? `<p class="trad-ejercicio">💡 <span lang="ja">${esc(t.pista)}</span></p>` : ''}
+          ${t.pista ? `<p class="trad-ejercicio"><span lang="ja">${esc(t.pista)}</span></p>` : ''}
           <input class="campo-respuesta" id="respuesta" autocomplete="off" lang="ja" placeholder="日本語で..." />
           <div class="vista-kana" id="vista-kana"></div>
           <div class="fila-botones"><button class="boton boton-primario" id="btn-comprobar">Comprobar</button></div>`);
@@ -536,11 +537,11 @@ export async function vistaLecciones(cont, avisar, refrescarBadge) {
 
       } else if (item.tipo === 'voz') {
         const soporta = hayReconocimiento();
-        marco(`<div class="tarjeta-chips"><span class="chip chip-tipo-conj">🎤 Habla</span></div>
+        marco(`<div class="tarjeta-chips"><span class="chip chip-tipo-conj">Habla</span></div>
           <p class="tarjeta-instruccion">${soporta ? 'Dilo en voz alta en japonés: el navegador escribirá lo que oiga para que lo corrijas. También puedes teclearlo.' : 'Tu navegador no admite dictado por voz: escríbelo con el teclado.'}</p>
           <p class="tarjeta-prompt">${esc(t.es)}</p>
           <div class="frase-objetivo-fila"><span class="frase-objetivo" lang="ja">${esc(t.objetivo)}</span><button class="boton-audio" id="btn-oir" title="Oír">&#128266;</button></div>
-          ${soporta ? '<button class="boton boton-secundario boton-mic" id="btn-mic" type="button">🎤 Hablar</button>' : ''}
+          ${soporta ? '<button class="boton boton-secundario boton-mic" id="btn-mic" type="button">Hablar</button>' : ''}
           <input class="campo-respuesta" id="respuesta" autocomplete="off" lang="ja" placeholder="Lo que digas aparecerá aquí..." />
           <div class="vista-kana" id="vista-kana" aria-live="polite"></div>
           <div class="fila-botones"><button class="boton boton-primario" id="btn-comprobar">Comprobar</button></div>`);
@@ -556,7 +557,7 @@ export async function vistaLecciones(cont, avisar, refrescarBadge) {
               onParcial: p => { vk.textContent = '… ' + p; },
               onFinal: p => { input.value = p; },
               onError: () => { vk.textContent = 'No se pudo escuchar. Prueba otra vez o teclea.'; },
-              onFin: () => { btn.classList.remove('escuchando'); btn.textContent = '🎤 Hablar'; mando = null; }
+              onFin: () => { btn.classList.remove('escuchando'); btn.textContent = 'Hablar'; mando = null; }
             });
           };
         }
@@ -617,10 +618,10 @@ export async function vistaLecciones(cont, avisar, refrescarBadge) {
         cont.innerHTML = `
           <div class="zona-repaso"><div class="tarjeta fin-sesion">
             <div class="fin-kanji" lang="ja">合格</div>
-            <h2>🏅 ¡Insignia conseguida!</h2>
-            <p class="vista-sub" style="margin-top:6px">${sesion.aciertos} de ${items.length} · ${h.emoji} <b>${esc(h.barrio)}</b></p>
+            <h2>¡Insignia conseguida!</h2>
+            <p class="vista-sub" style="margin-top:6px">${sesion.aciertos} de ${items.length} · <b>${esc(h.barrio)}</b></p>
             <p class="vista-sub">${esc(h.titulo)}</p>
-            ${completa ? `<div class="aviso-nivel" style="margin-top:14px">🎫 ¡${esc(h.ciudad.nombre)} al completo! Ya puedes hacer el examen de ciudad para el billete de Shinkansen.</div>` : ''}
+            ${completa ? `<div class="aviso-nivel" style="margin-top:14px">¡${esc(h.ciudad.nombre)} al completo! Ya puedes hacer el examen de ciudad para el billete de Shinkansen.</div>` : ''}
             <p class="vista-sub">Rumbo al mapa...</p>
           </div></div>`;
         sessionStorage.setItem('kotoba-conquista', codigos[0]);
@@ -637,9 +638,9 @@ export async function vistaLecciones(cont, avisar, refrescarBadge) {
         cont.innerHTML = `
           <div class="zona-repaso"><div class="tarjeta fin-sesion">
             <div class="fin-kanji" lang="ja">合格</div>
-            <h2>🎫 ¡Examen superado!</h2>
-            <p class="vista-sub" style="margin-top:6px">${sesion.aciertos} de ${items.length} (${Math.round(pct * 100)}%) · ${opts.ciudad.emoji} <b>${esc(opts.ciudad.nombre)}</b></p>
-            <div class="aviso-nivel" style="margin-top:14px">🏯 ${esc(opts.ciudad.nombre)} superada. ${r && r.billete ? 'Billete de Shinkansen conseguido: ' : ''}la siguiente ciudad se abre.</div>
+            <h2>¡Examen superado!</h2>
+            <p class="vista-sub" style="margin-top:6px">${sesion.aciertos} de ${items.length} (${Math.round(pct * 100)}%) · <b>${esc(opts.ciudad.nombre)}</b></p>
+            <div class="aviso-nivel" style="margin-top:14px">${esc(opts.ciudad.nombre)} superada. ${r && r.billete ? 'Billete de Shinkansen conseguido: ' : ''}la siguiente ciudad se abre.</div>
             <p class="vista-sub">Rumbo al mapa...</p>
           </div></div>`;
         sessionStorage.setItem('kotoba-conquista', opts.ciudad.hitos[0]?.codigo || '');

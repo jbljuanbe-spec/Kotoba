@@ -15,8 +15,10 @@ function fecha(ts) {
   return ts ? new Date(ts).toLocaleDateString('es-ES', { day: 'numeric', month: 'long' }) : '';
 }
 
-const ORO = '#c9971c';
-const AMBAR = '#dca01f';
+const ORO = '#c23a2b';   // sello bermellón: ciudad superada
+const AMBAR = '#1a1816'; // tinta: examen listo
+const plural = (n, uno, varios) => `${n} ${n === 1 ? uno : varios}`;
+export const codEstacion = (c, i) => `${c.nombre.trim()[0].toUpperCase()}${String(i + 1).padStart(2, '0')}`;
 const TIPO_PREF = { Fu: 'prefectura urbana (府)', Ken: 'prefectura (県)', To: 'metrópoli (都)', Do: 'circunscripción (道)' };
 const R0 = 5.5;      // radio base de un nodo de ciudad (se escala con el zoom)
 
@@ -47,7 +49,7 @@ export async function vistaViaje(cont, avisar) {
     if (c.futura || c.bloqueada) return '#c7c7ce';
     if (c.examenAprobado) return ORO;
     if (c.examenDisponible) return AMBAR;
-    return 'var(--acento)';
+    return 'var(--linea)';
   }
 
   // ---------- Mapa ----------
@@ -59,10 +61,10 @@ export async function vistaViaje(cont, avisar) {
     }).join('');
     const defs = `<defs>
       <filter id="sombraTierra" x="-8%" y="-8%" width="116%" height="116%">
-        <feDropShadow dx="0" dy="1.4" stdDeviation="1.6" flood-color="#2b3a67" flood-opacity="0.20"/>
+        <feDropShadow dx="0" dy="1.4" stdDeviation="1.6" flood-color="#1a1816" flood-opacity="0.14"/>
       </filter>
       <linearGradient id="mar" x1="0" y1="0" x2="0.4" y2="1">
-        <stop offset="0" stop-color="#eaf3fb"/><stop offset="1" stop-color="#d3e6f5"/>
+        <stop offset="0" stop-color="#e1e7e2"/><stop offset="1" stop-color="#d3dcd7"/>
       </linearGradient>
     </defs>`;
 
@@ -84,10 +86,10 @@ export async function vistaViaje(cont, avisar) {
         const halo = (c.examenDisponible || (!c.examenAprobado && !c.bloqueada))
           ? `<circle class="escala nodo-halo ${c.examenDisponible ? 'halo-examen' : ''}" data-r0="${R0}" cx="${x}" cy="${y}" r="${R0}"/>` : '';
         nucleo = `${halo}<circle class="escala nodo-forma" data-r0="${R0}" cx="${x}" cy="${y}" r="${R0}" fill="${colorCiudad(c)}"/>
-          <text class="escala nodo-emoji" data-fs="6" x="${x}" y="${y + 2.4}" font-size="6">${c.examenAprobado ? '★' : c.examenDisponible ? '🎫' : ''}</text>`;
+          <text class="escala nodo-emoji" data-fs="6" x="${x}" y="${y + 2.4}" font-size="6">${c.examenAprobado ? '合' : c.examenDisponible ? '試' : ''}</text>`;
       }
       const badge = (!c.futura && c.hitos.length) ? `<text class="escala nodo-progreso" data-fs="6" x="${x}" y="${y - 9}" font-size="6">${c.superados}/${c.cupo}</text>` : '';
-      const te = c.hitos.some(h => h.needsReview) ? `<text class="escala nodo-te" data-fs="4.5" x="${x + 5.5}" y="${y - 4}" font-size="4.5">🍵</text>` : '';
+      const te = c.hitos.some(h => h.needsReview) ? `<text class="escala nodo-te" data-fs="4.5" x="${x + 5.5}" y="${y - 4}" font-size="4.5">復</text>` : '';
       return `
         <g class="nodo ${sel}" data-id="${esc(c.id)}" tabindex="0" role="button"
            aria-label="${esc(c.nombre)}: ${c.futura ? 'Próximamente' : c.examenAprobado ? 'Superada' : c.examenDisponible ? 'Examen listo' : c.bloqueada ? 'Bloqueada' : 'En curso'}">
@@ -103,7 +105,7 @@ export async function vistaViaje(cont, avisar) {
       const { x, y } = proyectar(fuji.lat, fuji.lon);
       fujiNodo = `<g class="nodo fuji" data-id="__fuji" tabindex="0" role="button" aria-label="Monte Fuji (matices)">
         <circle class="escala" data-r0="9" cx="${x}" cy="${y}" r="9" fill="transparent"/>
-        <path class="escala fuji-forma" data-tri="${x},${y}" d="${triangulo(x, y, 5.5)}" fill="${fuji.superado ? ORO : 'var(--acento)'}"/>
+        <path class="escala fuji-forma" data-tri="${x},${y}" d="${triangulo(x, y, 5.5)}" fill="${fuji.superado ? ORO : 'var(--linea)'}"/>
         <text x="${x + (fuji.dx || 6)}" y="${y + 13}" class="mapa-etiqueta">富士</text></g>`;
     }
 
@@ -123,68 +125,68 @@ export async function vistaViaje(cont, avisar) {
     const totalReq = ciudades.reduce((n, c) => n + c.hitos.length, 0);
     const hechos = ciudades.reduce((n, c) => n + c.hitos.filter(h => h.superado).length, 0);
     const tramos = ciudades.map(c => {
-      const paradas = c.hitos.map(h => {
+      const paradas = c.hitos.map((h, i) => {
         const clase = h.superado ? 'hecha' : h.estado === 'ACTIVE' ? 'actual' : 'cerrada';
-        const icono = h.superado ? '✓' : h.estado === 'ACTIVE' ? h.emoji : '🔒';
-        return `<button class="parada-tren ${clase}" data-id="${esc(c.id)}" data-hito="${esc(h.codigo)}" title="${esc(h.barrio)}">
-          <span class="pt-punto">${icono}</span><span class="pt-nombre">${esc(h.barrio)}</span></button>`;
+        const estado = h.superado ? 'superado' : h.estado === 'ACTIVE' ? 'en curso' : 'bloqueado';
+        return `<button class="parada-tren ${clase}" data-id="${esc(c.id)}" data-hito="${esc(h.codigo)}" title="${esc(h.barrio)} · ${estado}">
+          <span class="estacion-cod ${clase}">${codEstacion(c, i)}</span><span class="pt-nombre">${esc(h.barrio)}</span></button>`;
       }).join('');
-      const sello = c.examenAprobado ? '★ ' : c.examenDisponible ? '🎫 ' : '';
+      const sello = c.examenAprobado ? '' : c.examenDisponible ? 'Examen · ' : '';
       return `<div class="tren-ciudad ${c.examenAprobado ? 'conq' : ''}">
-        <div class="tren-ciudad-nombre">${sello}${c.emoji} ${esc(c.nombre)}</div>
+        <div class="tren-ciudad-nombre">${sello}${esc(c.nombre)}</div>
         <div class="tren-paradas">${paradas}</div></div>`;
-    }).join('<span class="tren-flecha">→</span>');
+    }).join('<span class="tren-flecha"></span>');
     const fut = futuras.slice(0, 6).map(c =>
-      `<span class="parada-tren futura" title="${esc(c.nombre)} (próximamente)"><span class="pt-punto">·</span><span class="pt-nombre">${esc(c.nombre)}</span></span>`).join('');
+      `<span class="parada-tren futura" title="${esc(c.nombre)} (próximamente)"><span class="estacion-cod cerrada"></span><span class="pt-nombre">${esc(c.nombre)}</span></span>`).join('');
     return `<div class="linea-tren">
-      <div class="linea-tren-cab"><b>🚄 Tu recorrido</b><span>${hechos} de ${totalReq} barrios · ${ciudades.filter(c => c.examenAprobado).length} ciudad(es) superada(s)</span></div>
-      <div class="linea-tren-pista">${tramos}<span class="tren-flecha">→</span>
+      <div class="linea-tren-cab"><b>Tu recorrido</b><span>${hechos} de ${totalReq} barrios · ${plural(ciudades.filter(c => c.examenAprobado).length, 'ciudad superada', 'ciudades superadas')} · ${plural(juego.billetes, 'billete', 'billetes')}</span></div>
+      <div class="linea-tren-pista">${tramos}<span class="tren-flecha"></span>
         <div class="tren-ciudad futuro-bloque"><div class="tren-ciudad-nombre">Próximas</div><div class="tren-paradas">${fut}</div></div></div></div>`;
   }
 
   // ---------- Panel de la ciudad ----------
   function panelCiudad() {
     if (seleccion === '__fuji' && fuji) {
-      return `<div class="panel-cab"><span class="carta-ciudad-emoji">${fuji.emoji}</span>
+      return `<div class="panel-cab"><span class="estacion-cod kanji" lang="ja">富</span>
         <div><div class="carta-ciudad-nombre">${esc(fuji.barrio)} <span lang="ja">${esc(fuji.kanji)}</span></div>
         <div class="carta-ciudad-leccion">Hito transversal · matices de varias lecciones</div></div></div>
         <p class="carta-ciudad-leccion" style="margin:6px 0">${esc(fuji.titulo)}</p>
-        <div class="fila-botones"><button class="boton ${fuji.superado ? 'boton-secundario' : 'boton-primario'} btn-hito-lec" data-codigo="General">${fuji.superado ? '📖 Teoría' : '⚡ Ejercicios'}</button>
-        <button class="boton boton-secundario btn-hito-rep" data-codigo="General">⚔️</button></div>`;
+        <div class="fila-botones"><button class="boton ${fuji.superado ? 'boton-secundario' : 'boton-primario'} btn-hito-lec" data-codigo="General">${fuji.superado ? 'Teoría' : 'Ejercicios'}</button>
+        <button class="boton boton-secundario btn-hito-rep" data-codigo="General">Repaso</button></div>`;
     }
     const c = porId[seleccion];
     if (!c) return '';
     if (c.futura || (c.bloqueada && !c.hitos.length)) {
-      return `<div class="panel-cab"><span class="carta-ciudad-emoji">${c.emoji}</span>
+      return `<div class="panel-cab"><span class="estacion-cod">${esc(c.nombre.trim()[0].toUpperCase())}</span>
           <div><div class="carta-ciudad-nombre">${esc(c.nombre)} <span lang="ja">${esc(c.kanji)}</span></div>
           <div class="carta-ciudad-leccion">${esc(c.pref || '')} · ${esc(c.region)}${c.jlpt ? ` · <span class="chip chip-jlpt">${esc(c.jlpt)}</span>` : ''}</div></div></div>
-        <p class="panel-nota">🚧 Próximamente. Esta ciudad se abrirá cuando exportes sus lecciones al JSON; llegarás en Shinkansen tras aprobar el examen de la ciudad anterior.</p>
-        ${juego.billetes > 0 ? `<button class="boton boton-primario" id="btn-billete">🎫 Usar billete de Shinkansen para adelantar (${juego.billetes})</button>` : ''}`;
+        <p class="panel-nota">Próximamente. Esta ciudad se abrirá cuando exportes sus lecciones al JSON; llegarás en Shinkansen tras aprobar el examen de la ciudad anterior.</p>
+        ${juego.billetes > 0 ? `<button class="boton boton-primario" id="btn-billete">Usar billete de Shinkansen para adelantar (${juego.billetes})</button>` : ''}`;
     }
-    const filas = c.hitos.map(h => {
+    const filas = c.hitos.map((h, i) => {
       const bloqueado = h.estado === 'LOCKED';
       const clase = h.superado ? 'superado' : bloqueado ? 'bloqueado' : 'activo';
       return `<div class="hito-fila ${clase}" data-hito="${esc(h.codigo)}">
-        <span class="hito-emoji">${bloqueado ? '🔒' : h.emoji}</span>
+        <span class="estacion-cod ${h.superado ? 'hecha' : bloqueado ? 'cerrada' : 'actual'}">${codEstacion(c, i)}</span>
         <div class="hito-texto">
           <div class="hito-nombre">${esc(h.barrio)}</div>
-          <div class="hito-logro">${h.superado ? `🏅 ${esc(h.barrio)}${h.fecha ? ' · ' + fecha(h.fecha) : ''}` : esc(h.titulo)}</div>
+          <div class="hito-logro">${h.superado ? `Superado${h.fecha ? ' · ' + fecha(h.fecha) : ''}` : esc(h.titulo)}</div>
         </div>
         <div class="hito-acciones">
-          ${bloqueado ? '<span class="chip">🔒</span>' : `
-          ${h.needsReview ? '<span class="aviso-te" title="Repasos pendientes">🍵</span>' : ''}
-          <button class="boton ${h.superado ? 'boton-secundario' : 'boton-primario'} btn-hito-lec" data-codigo="${esc(h.codigo)}" style="padding:6px 12px;font-size:0.85rem">${h.superado ? '📖' : '⚡ Ejercicios'}</button>
-          <button class="boton boton-secundario btn-hito-rep" data-codigo="${esc(h.codigo)}" style="padding:6px 12px;font-size:0.85rem">⚔️</button>`}
+          ${bloqueado ? '<span class="chip">Bloqueado</span>' : `
+          ${h.needsReview ? '<span class="aviso-te" title="Repasos pendientes">Repasos pendientes</span>' : ''}
+          <button class="boton ${h.superado ? 'boton-secundario' : 'boton-primario'} btn-hito-lec" data-codigo="${esc(h.codigo)}" style="padding:6px 12px;font-size:0.85rem">${h.superado ? 'Teoría' : 'Ejercicios'}</button>
+          <button class="boton boton-secundario btn-hito-rep" data-codigo="${esc(h.codigo)}" style="padding:6px 12px;font-size:0.85rem">Repaso</button>`}
         </div></div>`;
     }).join('');
 
     let examen = '';
-    if (c.examenAprobado) examen = '<div class="examen-bloque aprobado">✓ Examen de ciudad superado · billete de Shinkansen conseguido 🎫</div>';
-    else if (c.examenDisponible) examen = `<div class="examen-bloque"><b>🎫 Examen de ${esc(c.nombre)} desbloqueado</b><p>Test acumulativo de las ${c.cupo} lecciones. Necesitas 80% para el billete que abre la siguiente ciudad.</p><button class="boton boton-primario" id="btn-examen">Hacer el examen de ciudad</button></div>`;
+    if (c.examenAprobado) examen = '<div class="examen-bloque aprobado">✓ Examen de ciudad superado · billete de Shinkansen conseguido </div>';
+    else if (c.examenDisponible) examen = `<div class="examen-bloque"><b>Examen de ${esc(c.nombre)} desbloqueado</b><p>Test acumulativo de las ${c.cupo} lecciones. Necesitas 80% para el billete que abre la siguiente ciudad.</p><button class="boton boton-primario" id="btn-examen">Hacer el examen de ciudad</button></div>`;
     else examen = `<p class="carta-ciudad-leccion" style="margin-top:8px">Completa las ${c.cupo} lecciones (${c.superados}/${c.cupo}) para desbloquear el examen de ciudad.</p>`;
 
-    return `<div class="panel-cab"><span class="carta-ciudad-emoji">${c.examenAprobado ? '🏯' : c.emoji}</span>
-        <div><div class="carta-ciudad-nombre">${esc(c.nombre)} <span lang="ja">${esc(c.kanji)}</span>${c.examenAprobado ? ' <span class="chip chip-superada">★ Superada</span>' : ''}</div>
+    return `<div class="panel-cab"><span class="estacion-cod ${c.examenAprobado ? 'hecha' : ''}">${esc(c.nombre.trim()[0].toUpperCase())}</span>
+        <div><div class="carta-ciudad-nombre">${esc(c.nombre)} <span lang="ja">${esc(c.kanji)}</span>${c.examenAprobado ? ' <span class="chip chip-superada">Superada</span>' : ''}</div>
         <div class="carta-ciudad-leccion">${esc(c.pref || '')} · ${esc(c.region)}${c.jlpt ? ` · <span class="chip chip-jlpt">${esc(c.jlpt)}</span>` : ''} · ${c.superados}/${c.cupo} barrios</div></div></div>
       <div class="lista-hitos">${filas}</div>
       ${examen}`;
@@ -194,8 +196,8 @@ export async function vistaViaje(cont, avisar) {
   function pintar() {
     cont.innerHTML = `
       <div class="viaje-cab"><div>
-        <h1 class="vista-titulo">📍 El Viaje</h1>
-        <p class="vista-sub">Un punto por ciudad. Cada lección es un barrio con su insignia; completa las 6, aprueba el examen de ciudad y gana el 🎫 billete de Shinkansen para viajar. Tienes 🎫 ${juego.billetes}.</p>
+        <h1 class="vista-titulo">El Viaje</h1>
+        ${ciudades.every(c => c.superados === 0) ? '<p class="vista-sub">Cada ciudad tiene sus barrios. Aprueba el examen de la ciudad y ganas un billete de Shinkansen para abrir la siguiente.</p>' : ''}
       </div></div>
       ${lineaTren()}
       <div class="mapa-full"><div class="caja-mapa">
@@ -326,7 +328,7 @@ export async function vistaViaje(cont, avisar) {
         await api.gastarBillete(seleccion);
         sessionStorage.setItem('kotoba-sel', seleccion);
         await transicion('shinkansen'); // el Shinkansen te lleva a la nueva ciudad
-        if (avisar) avisar(`🎫 ¡Billete usado! ${nombre} queda abierta.`);
+        if (avisar) avisar(`¡Billete usado! ${nombre} queda abierta.`);
         vistaViaje(cont, avisar);
       } catch (e) { bt.disabled = false; if (avisar) avisar(e.message); }
     };
@@ -392,10 +394,10 @@ export async function vistaViaje(cont, avisar) {
     }
     if (ciudadOk && porId[ciudadOk]) {
       if (porId[ciudadOk].pref) cont.querySelectorAll(`.pref[data-nombre="${porId[ciudadOk].pref}"]`).forEach(pr => { pr.classList.add('pref-conquistada', 'pref-recien'); pr.addEventListener('animationend', () => pr.classList.remove('pref-recien'), { once: true }); });
-      if (avisar) avisar(`🏯 ¡${porId[ciudadOk].nombre} superada! Billete de Shinkansen conseguido: la siguiente ciudad se abre.`);
+      if (avisar) avisar(`¡${porId[ciudadOk].nombre} superada! Billete de Shinkansen conseguido: la siguiente ciudad se abre.`);
     } else if (avisar && c) {
       const h = c.hitos && c.hitos.find(x => x.codigo === codigo);
-      if (h) avisar(`🏅 ¡Insignia conseguida: ${h.barrio}!`);
+      if (h) avisar(`¡Insignia conseguida: ${h.barrio}!`);
     }
   }
 

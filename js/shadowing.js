@@ -152,7 +152,7 @@ export function crearShadowing(cont, frases, opts = {}) {
           <button class="boton-audio sh-btn" id="sh-repetir" title="Repetir desde el inicio (←)">↺</button>
           <button class="boton-audio sh-btn grande" id="sh-play" title="Reproducir / Pausar (Espacio)">${st.reproduciendo ? '⏸' : '▶'}</button>
           <button class="boton-audio sh-btn" id="sh-siguiente" title="Siguiente frase (→)">⏭</button>
-          <button class="boton-audio sh-btn sh-bucle ${st.modo === 'bucle' ? 'activo' : ''}" id="sh-bucle" title="Bucle continuo (L)">🔁</button>
+          <button class="boton-audio sh-btn sh-bucle ${st.modo === 'bucle' ? 'activo' : ''}" id="sh-bucle" title="Bucle continuo (L)"></button>
         </div>
         <div class="sh-opciones">
           <div class="sh-veloc" role="group" aria-label="Velocidad">
@@ -277,7 +277,7 @@ export async function vistaShadowing(cont) {
 
   if (!frases.length) {
     cont.innerHTML = `
-      <h1 class="vista-titulo">🗣️ Shadowing</h1>
+      <h1 class="vista-titulo">Shadowing</h1>
       <p class="vista-sub">Aún no hay frases disponibles para practicar.</p>`;
     return;
   }
@@ -286,9 +286,9 @@ export async function vistaShadowing(cont) {
   const conAudio = frases.filter(f => f.audio).length;
   const credito = creditoAudio();
   cont.innerHTML = `
-    <h1 class="vista-titulo">🗣️ Shadowing</h1>
+    <h1 class="vista-titulo">Shadowing</h1>
     <p class="vista-sub">Escucha y repite en voz alta imitando el ritmo y la entonación. Suena la frase, se para y te toca repetir; o ponla en bucle. ${frases.length} frases.</p>
     <div id="sh-host"></div>
-    ${credito && conAudio ? `<p class="sh-credito">🎙️ Voz japonesa de <b>${esc(credito)}</b>${conAudio < frases.length ? ` en ${conAudio} de ${frases.length} frases; el resto usa la voz del navegador` : ''}.</p>` : ''}`;
+    ${credito && conAudio ? `<p class="sh-credito">Voz japonesa de <b>${esc(credito)}</b>${conAudio < frases.length ? ` en ${conAudio} de ${frases.length} frases; el resto usa la voz del navegador` : ''}.</p>` : ''}`;
   crearShadowing(cont.querySelector('#sh-host'), frases);
 }

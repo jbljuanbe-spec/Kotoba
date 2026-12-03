@@ -8,7 +8,7 @@
 // "cascarón" de la app (HTML/CSS/JS) no quedaría disponible offline hasta
 // la segunda visita. Para que funcione desde el primer "Instalar", se
 // precachea aquí. Sube CACHE al publicar cambios en estos archivos.
-const CACHE = 'kotoba-v4';
+const CACHE = 'kotoba-v5';
 const CASCARON = [
   './',
   'index.html',
@@ -22,6 +22,7 @@ const CASCARON = [
   'js/app.js',
   'js/ciudades.js',
   'js/curriculum.js',
+  'js/hoy.js',
   'js/kana.js',
   'js/kanji.js',
   'js/lecciones.js',

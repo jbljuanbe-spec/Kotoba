@@ -6,13 +6,13 @@
   <title>Kotoba · Estudio de japonés</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&family=Klee+One:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Noto+Sans+JP:wght@400;500;700&family=Klee+One:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='80'>言</text></svg>">
 
   <!-- PWA: instalable en el móvil, con icono propio y a pantalla completa -->
   <link rel="manifest" href="manifest.json">
-  <meta name="theme-color" content="#414f96">
+  <meta name="theme-color" content="#f3eee3">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -22,18 +22,16 @@
 <body>
   <header class="cabecera">
     <div class="cabecera-inner">
-      <a class="marca" href="#repaso">
+      <a class="marca" href="#hoy">
         <span class="marca-kanji" lang="ja">言葉</span>
         <span class="marca-nombre">Kotoba</span>
       </a>
-      <nav class="navegacion">
-        <a href="#viaje" data-vista="viaje">📍 El Viaje</a>
-        <a href="#lecciones" data-vista="lecciones">📖 Lecciones</a>
-        <a href="#vocabulario" data-vista="vocabulario">📇 Vocabulario</a>
-        <a href="#shadowing" data-vista="shadowing">🗣️ Shadowing</a>
-        <a href="#kanji" data-vista="kanji">🈴 Kanji</a>
-        <a href="#repaso" data-vista="repaso">⚔️ Repaso <span id="badge-pendientes" class="badge oculto"></span></a>
-        <a href="#perfil" data-vista="perfil">🏆 Perfil</a>
+      <nav class="navegacion" aria-label="Principal">
+        <a href="#hoy" data-vista="hoy"><span class="nav-sello" lang="ja" aria-hidden="true">今</span><span class="nav-texto">Hoy</span><span id="badge-pendientes" class="badge oculto"></span></a>
+        <a href="#viaje" data-vista="viaje"><span class="nav-sello" lang="ja" aria-hidden="true">旅</span><span class="nav-texto">Viaje</span></a>
+        <a href="#lecciones" data-vista="lecciones"><span class="nav-sello" lang="ja" aria-hidden="true">課</span><span class="nav-texto">Lecciones</span></a>
+        <a href="#practicar" data-vista="practicar"><span class="nav-sello" lang="ja" aria-hidden="true">練</span><span class="nav-texto">Practicar</span></a>
+        <a href="#perfil" data-vista="perfil"><span class="nav-sello" lang="ja" aria-hidden="true">私</span><span class="nav-texto">Perfil</span></a>
       </nav>
     </div>
   </header>
