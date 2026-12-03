@@ -9,9 +9,11 @@ import { vistaVocabulario } from './vocabulario.js';
 import { vistaShadowing } from './shadowing.js';
 import { vistaKanji } from './kanji.js';
 import { vistaHoy, vistaPracticar } from './hoy.js';
+import { vigilarFotos } from './fotos.js';
 
 const vista = document.getElementById('vista');
 const badge = document.getElementById('badge-pendientes');
+vigilarFotos(vista);
 const toast = document.getElementById('toast');
 let toastTimer = null;
 

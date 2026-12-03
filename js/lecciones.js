@@ -52,6 +52,7 @@ export async function vistaLecciones(cont, avisar, refrescarBadge) {
     return `
       <div class="fila-leccion-tema ${bloqueada ? 'bloqueada' : ''}" data-codigo="${esc(h.codigo)}">
         <span class="estacion-cod ${h.superado ? 'hecha' : bloqueada ? 'cerrada' : 'actual'}">${c ? codEstacion(c, i) : 'G'}</span>
+        <figure class="foto foto-mini" data-foto="${esc(h.barrio)}"></figure>
         <div class="leccion-titulo-fila">
           <b>${esc(h.barrio)}</b>
           <div class="carta-ciudad-leccion">${esc(h.codigo)} · ${esc(h.titulo)} · ${h.stats.total} tarjetas${h.needsReview ? ' · repasos' : ''}</div>
@@ -233,6 +234,7 @@ export async function vistaLecciones(cont, avisar, refrescarBadge) {
     cont.innerHTML = `
       <button class="boton boton-secundario" id="btn-volver" style="margin-bottom:16px">← Todas las lecciones</button>
       <h1 class="vista-titulo">${esc(h.barrio)}</h1>
+      <figure class="foto foto-banner" data-foto="${esc(h.barrio)}" data-credito></figure>
       <p class="vista-sub">${esc(h.codigo)} · ${esc(h.titulo)} · ${esc(h.ciudad.nombre)}. Cuando la tengas fresca, supera sus ejercicios.</p>
       <div class="fila-botones" style="margin-bottom:20px">
         ${puntosDe(codigo).length ? `<button class="boton boton-primario" id="btn-gramatica">Estudiar la gramática <small>(${puntosDe(codigo).length})</small></button>` : ''}
@@ -618,6 +620,7 @@ export async function vistaLecciones(cont, avisar, refrescarBadge) {
         cont.innerHTML = `
           <div class="zona-repaso"><div class="tarjeta fin-sesion">
             <div class="fin-kanji" lang="ja">合格</div>
+            <figure class="foto foto-banner" data-foto="${esc(h.barrio)}" data-credito></figure>
             <h2>¡Insignia conseguida!</h2>
             <p class="vista-sub" style="margin-top:6px">${sesion.aciertos} de ${items.length} · <b>${esc(h.barrio)}</b></p>
             <p class="vista-sub">${esc(h.titulo)}</p>

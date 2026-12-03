@@ -187,6 +187,7 @@ export async function vistaViaje(cont, avisar) {
       const clase = h.superado ? 'superado' : bloqueado ? 'bloqueado' : 'activo';
       return `<div class="hito-fila ${clase}" data-hito="${esc(h.codigo)}">
         <span class="estacion-cod ${h.superado ? 'hecha' : bloqueado ? 'cerrada' : 'actual'}">${codEstacion(c, i)}</span>
+        <figure class="foto foto-mini" data-foto="${esc(h.barrio)}"></figure>
         <div class="hito-texto">
           <div class="hito-nombre">${esc(h.barrio)}</div>
           <div class="hito-logro">${h.superado ? `Superado${h.fecha ? ' · ' + fecha(h.fecha) : ''}` : esc(h.titulo)}</div>

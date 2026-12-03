@@ -173,6 +173,8 @@ export async function vistaPerfil(cont, avisar) {
       </div>
     </div>
 
+    <details class="creditos"><summary>Créditos de las fotos</summary><ul data-creditos></ul></details>
+
     <h2 class="seccion-titulo">Copia de seguridad</h2>
     <div class="stat-caja">
       <p style="color:var(--tinta-suave); font-size:0.92rem; margin-bottom:14px">

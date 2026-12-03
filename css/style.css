@@ -2180,3 +2180,20 @@ a.fila-salida:hover { background: #26231f; }
 /* de lejos: solo líneas y ciudades */
 .mapa-svg[data-zoom="lejos"] :is(.nodo-progreso, .nodo-emoji, .nodo-te, .etiqueta-futura) { opacity: 0; pointer-events: none; }
 .mapa-svg[data-zoom="lejos"] .pref:not(.activa-pref) { stroke: transparent; }
+
+
+/* ---------- Fotos de los barrios ---------- */
+.foto { margin: 0; flex-shrink: 0; }
+.foto:not(.con-foto) { display: none; }
+.foto img { display: block; width: 100%; object-fit: cover; border-radius: 6px; background: var(--borde); }
+.foto-mini { width: 56px; height: 56px; }
+.foto-mini img { height: 100%; }
+.foto-banner { width: 100%; max-width: 640px; margin: 0 0 14px; }
+.foto-banner img { aspect-ratio: 16 / 7; }
+.foto figcaption, .creditos li { font-size: 0.74rem; color: var(--tinta-suave); line-height: 1.4; }
+.foto figcaption { margin-top: 4px; }
+.fin-sesion .foto-banner { margin-left: auto; margin-right: auto; text-align: left; }
+.foto a, .creditos a { color: inherit; text-underline-offset: 2px; }
+.creditos { margin: 8px 0 28px; }
+.creditos summary { cursor: pointer; font-weight: 700; padding: 6px 0; }
+.creditos ul { list-style: none; display: flex; flex-direction: column; gap: 8px; padding: 8px 0 0; }

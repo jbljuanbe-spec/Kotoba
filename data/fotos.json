@@ -1,0 +1,28 @@
+{
+ "_nota": "barrio -> título del artículo en en.wikipedia.org. La foto es la imagen principal del artículo, solo si está en Wikimedia Commons con licencia libre.",
+ "fotos": {
+  "Estación de Tokio": "Tokyo_Station",
+  "Mercado de Ameyoko": "Ameyoko",
+  "Cruce de Shibuya": "Shibuya_Crossing",
+  "Parque de Ueno": "Ueno_Park",
+  "Mercado de Tsukiji": "Tsukiji_fish_market",
+  "Templo Senso-ji": "Sensō-ji",
+  "Jardín Sankeien": "Sankei-en",
+  "Muelle de Minato Mirai": "Minato_Mirai_21",
+  "Teatro Noge Kabuki": "Noge,_Yokohama",
+  "Estación de Yokohama": "Yokohama_Station",
+  "Parque Yamashita": "Yamashita_Park",
+  "Chinatown de Yokohama": "Yokohama_Chinatown",
+  "Fushimi Inari": "Fushimi_Inari-taisha",
+  "Bosque de bambú de Arashiyama": "Arashiyama",
+  "Gion": "Gion,_Kyoto",
+  "Pabellón Dorado (Kinkaku-ji)": "Kinkaku-ji",
+  "Castillo Nijo": "Nijō_Castle",
+  "Dotonbori": "Dōtonbori",
+  "Castillo de Osaka": "Osaka_Castle",
+  "Shinsekai y la torre Tsutenkaku": "Shinsekai",
+  "Shinsaibashi": "Shinsaibashi",
+  "Mercado Kuromon": "Kuromon_Ichiba_Market",
+  "Monte Fuji": "Mount_Fuji"
+ }
+}
