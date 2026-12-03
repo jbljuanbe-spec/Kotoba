@@ -3,7 +3,7 @@
 // ciudad se hace su EXAMEN acumulativo (>=80%) para el billete de Shinkansen.
 // Toda la estructura (ciudad, barrio, emoji, título) viene del JSON vía el motor.
 import { api } from './api.js';
-import { codEstacion } from './viaje.js';
+import { codEstacion, colorLinea } from './viaje.js';
 import { hablar } from './tts.js';
 import { comprobarJapones, comprobarEspanol, comprobarTraduccion, romajiAHiragana, contieneJapones } from './kana.js';
 import { hayReconocimiento, escuchar } from './voz.js';
@@ -67,14 +67,14 @@ export async function vistaLecciones(cont, avisar, refrescarBadge) {
 
   // ---------- Lista del temario ----------
   function pintarLista() {
-    const grupos = ciudades.map(c => {
+    const grupos = ciudades.map((c, ci) => {
       const examen = c.examenAprobado
         ? '<span class="chip chip-superada">Superada</span>'
         : c.examenDisponible
           ? `<button class="boton boton-primario btn-examen" data-ciudad="${esc(c.id)}" style="padding:6px 12px;font-size:0.82rem">Examen de ciudad</button>`
           : '';
       return `
-        <div class="grupo-ciudad">
+        <div class="grupo-ciudad" style="--lc:${colorLinea(ci)}">
           <div class="grupo-ciudad-cab">
             <span class="estacion-cod ${c.examenAprobado ? 'hecha' : ''}">${esc(c.nombre.trim()[0].toUpperCase())}</span>
             <div>
@@ -105,7 +105,7 @@ export async function vistaLecciones(cont, avisar, refrescarBadge) {
     cont.innerHTML = `
       <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:16px; flex-wrap:wrap">
         <div>
-          <h1 class="vista-titulo">Lecciones</h1>
+          <h1 class="vista-titulo">Lecciones <span class="titulo-kanji" lang="ja">課</span></h1>
           <p class="vista-sub">Temario por ciudad. Cada lección es un barrio: aprueba sus ejercicios (${Math.round(UMBRAL * 100)}%) para su insignia, y el examen de ciudad para el billete de Shinkansen.</p>
         </div>
         <button class="boton boton-secundario" id="btn-importar">Actualizar contenido</button>

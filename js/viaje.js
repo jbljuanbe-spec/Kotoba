@@ -5,7 +5,6 @@
 // Toda la estructura (ciudad, barrio, emoji) viene del JSON vía el motor.
 import { api } from './api.js';
 import { PREFECTURAS, VISTA, proyectar } from './mapa-japon.js';
-import { bezierDesdePuntos } from './mapa-render.js';
 import { animar, transicion } from './lottie.js';
 
 function esc(s) {
@@ -18,6 +17,22 @@ function fecha(ts) {
 const ORO = '#c23a2b';   // sello bermellón: ciudad superada
 const AMBAR = '#1a1816'; // tinta: examen listo
 const plural = (n, uno, varios) => `${n} ${n === 1 ? uno : varios}`;
+// Colores de línea de metro: cada ciudad es una línea con su color.
+const LINEAS = ['#e2572b', '#1f6fb5', '#2e8b57', '#7b4ea3', '#c9971c', '#00897b', '#8d5a2b', '#546e7a'];
+export const colorLinea = i => LINEAS[((i % LINEAS.length) + LINEAS.length) % LINEAS.length];
+// Ruta de metro: tramos rectos y diagonales a 45°, sin curvas.
+export function metroRuta(pts) {
+  if (!pts || pts.length < 2) return '';
+  let d = `M${pts[0].x.toFixed(1)},${pts[0].y.toFixed(1)}`;
+  for (let i = 1; i < pts.length; i++) {
+    const a = pts[i - 1], b = pts[i];
+    const dx = b.x - a.x, dy = b.y - a.y, m = Math.min(Math.abs(dx), Math.abs(dy));
+    const cx = Math.abs(dx) > Math.abs(dy) ? b.x - Math.sign(dx) * m : a.x;
+    const cy = Math.abs(dx) > Math.abs(dy) ? a.y : b.y - Math.sign(dy) * m;
+    d += ` L${cx.toFixed(1)},${cy.toFixed(1)} L${b.x.toFixed(1)},${b.y.toFixed(1)}`;
+  }
+  return d;
+}
 export const codEstacion = (c, i) => `${c.nombre.trim()[0].toUpperCase()}${String(i + 1).padStart(2, '0')}`;
 const TIPO_PREF = { Fu: 'prefectura urbana (府)', Ken: 'prefectura (県)', To: 'metrópoli (都)', Do: 'circunscripción (道)' };
 const R0 = 5.5;      // radio base de un nodo de ciudad (se escala con el zoom)
@@ -49,7 +64,7 @@ export async function vistaViaje(cont, avisar) {
     if (c.futura || c.bloqueada) return '#c7c7ce';
     if (c.examenAprobado) return ORO;
     if (c.examenDisponible) return AMBAR;
-    return 'var(--linea)';
+    return colorLinea(enMapa.indexOf(c));
   }
 
   // ---------- Mapa ----------
@@ -64,15 +79,18 @@ export async function vistaViaje(cont, avisar) {
         <feDropShadow dx="0" dy="1.4" stdDeviation="1.6" flood-color="#1a1816" flood-opacity="0.14"/>
       </filter>
       <linearGradient id="mar" x1="0" y1="0" x2="0.4" y2="1">
-        <stop offset="0" stop-color="#e1e7e2"/><stop offset="1" stop-color="#d3dcd7"/>
+        <stop offset="0" stop-color="#d4e6ea"/><stop offset="1" stop-color="#bfd8df"/>
       </linearGradient>
+      <pattern id="olas" width="14" height="7" patternUnits="userSpaceOnUse">
+        <g fill="none" stroke="#1f4e79" stroke-opacity="0.16" stroke-width="0.35"><path d="M0 7a7 7 0 0 1 14 0M2.3 7a4.7 4.7 0 0 1 9.4 0M4.6 7a2.4 2.4 0 0 1 4.8 0"/><path d="M-7 3.5a7 7 0 0 1 14 0M-4.7 3.5a4.7 4.7 0 0 1 9.4 0M-2.4 3.5a2.4 2.4 0 0 1 4.8 0M7 3.5a7 7 0 0 1 14 0M9.3 3.5a4.7 4.7 0 0 1 9.4 0M11.6 3.5a2.4 2.4 0 0 1 4.8 0"/></g>
+      </pattern>
     </defs>`;
 
     const pos = enMapa.map(c => proyectar(c.lat, c.lon));
-    const viaBase = bezierDesdePuntos(pos);
+    const viaBase = metroRuta(pos);
     let goldN = 0;
     while (goldN < ciudades.length && ciudades[goldN].examenAprobado) goldN++;
-    const viaOro = goldN >= 2 ? bezierDesdePuntos(pos.slice(0, goldN)) : '';
+    const viaOro = goldN >= 2 ? metroRuta(pos.slice(0, goldN)) : '';
 
     const nodos = enMapa.map(c => {
       const { x, y } = proyectar(c.lat, c.lon);
@@ -112,7 +130,9 @@ export async function vistaViaje(cont, avisar) {
     return `<svg viewBox="${VISTA}" class="mapa-svg" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Mapa del viaje por Japón">
       ${defs}
       <rect x="${base[0] - base[2]}" y="${base[1] - base[3]}" width="${base[2] * 3}" height="${base[3] * 3}" fill="url(#mar)"/>
+      <rect x="${base[0] - base[2]}" y="${base[1] - base[3]}" width="${base[2] * 3}" height="${base[3] * 3}" fill="url(#olas)"/>
       <g class="capa-tierra" filter="url(#sombraTierra)">${prefs}</g>
+      <path class="via-casing" d="${viaBase}"/>
       <path class="via-base" d="${viaBase}"/>
       ${viaOro ? `<path class="via-progreso-fija" d="${viaOro}"/>` : ''}
       ${nodos}${fujiNodo}
@@ -124,7 +144,7 @@ export async function vistaViaje(cont, avisar) {
   function lineaTren() {
     const totalReq = ciudades.reduce((n, c) => n + c.hitos.length, 0);
     const hechos = ciudades.reduce((n, c) => n + c.hitos.filter(h => h.superado).length, 0);
-    const tramos = ciudades.map(c => {
+    const tramos = ciudades.map((c, ci) => {
       const paradas = c.hitos.map((h, i) => {
         const clase = h.superado ? 'hecha' : h.estado === 'ACTIVE' ? 'actual' : 'cerrada';
         const estado = h.superado ? 'superado' : h.estado === 'ACTIVE' ? 'en curso' : 'bloqueado';
@@ -132,7 +152,7 @@ export async function vistaViaje(cont, avisar) {
           <span class="estacion-cod ${clase}">${codEstacion(c, i)}</span><span class="pt-nombre">${esc(h.barrio)}</span></button>`;
       }).join('');
       const sello = c.examenAprobado ? '' : c.examenDisponible ? 'Examen · ' : '';
-      return `<div class="tren-ciudad ${c.examenAprobado ? 'conq' : ''}">
+      return `<div class="tren-ciudad ${c.examenAprobado ? 'conq' : ''}" style="--lc:${colorLinea(ci)}">
         <div class="tren-ciudad-nombre">${sello}${esc(c.nombre)}</div>
         <div class="tren-paradas">${paradas}</div></div>`;
     }).join('<span class="tren-flecha"></span>');
@@ -145,7 +165,7 @@ export async function vistaViaje(cont, avisar) {
   }
 
   // ---------- Panel de la ciudad ----------
-  function panelCiudad() {
+  function panelCiudadInterior() {
     if (seleccion === '__fuji' && fuji) {
       return `<div class="panel-cab"><span class="estacion-cod kanji" lang="ja">富</span>
         <div><div class="carta-ciudad-nombre">${esc(fuji.barrio)} <span lang="ja">${esc(fuji.kanji)}</span></div>
@@ -192,11 +212,16 @@ export async function vistaViaje(cont, avisar) {
       ${examen}`;
   }
 
+  function panelCiudad() {
+    const c = porId[seleccion];
+    return `<div class="panel-linea" style="--lc:${colorLinea(c ? enMapa.indexOf(c) : 0)}">${panelCiudadInterior()}</div>`;
+  }
+
   // ---------- Render ----------
   function pintar() {
     cont.innerHTML = `
       <div class="viaje-cab"><div>
-        <h1 class="vista-titulo">El Viaje</h1>
+        <h1 class="vista-titulo">El Viaje <span class="titulo-kanji" lang="ja">旅</span></h1>
         ${ciudades.every(c => c.superados === 0) ? '<p class="vista-sub">Cada ciudad tiene sus barrios. Aprueba el examen de la ciudad y ganas un billete de Shinkansen para abrir la siguiente.</p>' : ''}
       </div></div>
       ${lineaTren()}

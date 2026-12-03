@@ -1,7 +1,7 @@
 // Hoy: punto de entrada. Una sola pregunta: qué toca ahora.
 // Practicar: acceso a vocabulario, kanji y shadowing.
 import { api } from './api.js';
-import { codEstacion } from './viaje.js';
+import { codEstacion, colorLinea } from './viaje.js';
 
 const SESION = 20;          // tarjetas por sesión de repaso (igual que review.js)
 const SEG_POR_TARJETA = 20; // estimación
@@ -33,14 +33,14 @@ export async function vistaHoy(cont) {
         <a class="boton boton-primario" href="#viaje">Ir al viaje</a></div>`;
 
   const siguiente = hito
-    ? `<div class="salida">
+    ? `<div class="salida" style="--lc:${colorLinea(ciudades.indexOf(ciudad))}">
         <span class="estacion-cod actual">${codEstacion(ciudad, idx)}</span>
         <div class="salida-texto"><b>${esc(hito.barrio)}</b><span>Siguiente parada · ${esc(ciudad.nombre)}</span></div>
         <a class="boton boton-secundario" href="#viaje" data-ciudad="${esc(ciudad.id)}">Ver</a></div>`
     : '';
 
   cont.innerHTML = `
-    <h1 class="vista-titulo">Hoy</h1>
+    <h1 class="vista-titulo">Hoy <span class="titulo-kanji" lang="ja">今日</span></h1>
     <p class="vista-sub">${esc(dia)}</p>
     <div class="anden">${repaso}${siguiente}</div>`;
 
@@ -55,7 +55,7 @@ export async function vistaPracticar(cont) {
     ['声', 'Shadowing', 'Frases para repetir en voz alta', '#shadowing']
   ];
   cont.innerHTML = `
-    <h1 class="vista-titulo">Practicar</h1>
+    <h1 class="vista-titulo">Practicar <span class="titulo-kanji" lang="ja">練習</span></h1>
     <p class="vista-sub">Elige qué entrenar.</p>
     <div class="anden">${filas.map(([k, t, d, h]) => `
       <a class="salida salida-enlace" href="${h}">

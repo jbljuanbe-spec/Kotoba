@@ -1,7 +1,7 @@
 // 🏆 Perfil y estadísticas: nivel, racha protegida, medallas, tarjetas
 // sanguijuela, actividad y copia de seguridad. Nada de esto baja nunca.
 import { api } from './api.js';
-import { codEstacion } from './viaje.js';
+import { codEstacion, colorLinea } from './viaje.js';
 import { animar } from './lottie.js';
 
 function esc(s) {
@@ -53,7 +53,7 @@ export async function vistaPerfil(cont, avisar) {
   const totalHitos = grupos.reduce((n, c) => n + c.hitos.length, 0);
   const ganadas = grupos.reduce((n, c) => n + c.hitos.filter(h => h.superado).length, 0);
 
-  const galeria = grupos.map(ciudad => {
+  const galeria = grupos.map((ciudad, gi) => {
     const cartas = ciudad.hitos.map((h, i) => `
       <div class="insignia-card ${h.superado ? 'ganada' : ''}" title="${h.superado ? esc(h.titulo || '') : 'Aún por conquistar'}">
         <div class="insignia-medalla"><span class="estacion-cod ${h.superado ? 'hecha' : 'cerrada'}">${codEstacion(ciudad, i)}</span></div>
@@ -61,7 +61,7 @@ export async function vistaPerfil(cont, avisar) {
         <div class="insignia-sub">${h.superado ? (h.fecha ? fechaCorta(h.fecha) : 'Conquistada') : (h.codigo || '')}</div>
       </div>`).join('');
     return `
-      <div class="galeria-ciudad">
+      <div class="galeria-ciudad" style="--lc:${colorLinea(gi)}">
         <div class="galeria-ciudad-cab">
           <span><b>${esc(ciudad.nombre)}</b> <span lang="ja" style="color:var(--tinta-tenue)">${esc(ciudad.kanji)}</span></span>
           ${ciudad.examenAprobado ? '<span class="chip chip-superada">Superada</span>' : ''}

@@ -1387,8 +1387,8 @@ input { font-family: inherit; }
   text-align: center;
   color: #fff;
   background:
-    radial-gradient(120% 100% at 50% -10%, #55639f 0%, #3b4788 46%, #2b3468 100%);
-  box-shadow: 0 12px 34px rgba(30, 38, 82, 0.28);
+    radial-gradient(120% 100% at 50% -10%, #3a3733 0%, #26231f 55%, #1a1816 100%);
+  box-shadow: 0 12px 34px rgba(26, 24, 22, 0.25);
 }
 .perfil-hero::before {
   content: "";
@@ -2084,3 +2084,40 @@ h1, h2 { text-wrap: balance; }
   .hito-fila { flex-wrap: wrap; }
   .hito-acciones { flex-basis: 100%; padding-left: 42px; }
 }
+
+
+/* ---------- Vida: fondo, líneas de colores, mapa ---------- */
+body {
+  background-color: var(--fondo);
+  background-image: url(../assets/seigaiha-papel.svg);
+  background-size: 84px auto;
+}
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: 0.5; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.3 0 0 0 0 0.22 0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+/* franja de líneas de metro bajo la cabecera */
+.cabecera { border-bottom: none; }
+.cabecera::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 5px;
+  background: linear-gradient(90deg, #e2572b 0.0% 12.5%,#1f6fb5 12.5% 25.0%,#2e8b57 25.0% 37.5%,#7b4ea3 37.5% 50.0%,#c9971c 50.0% 62.5%,#00897b 62.5% 75.0%,#8d5a2b 75.0% 87.5%,#546e7a 87.5% 100.0%);
+}
+.titulo-kanji { font-family: var(--fuente-kanji); font-weight: 600; color: var(--acento); margin-left: 0.25em; font-size: 1.1em; }
+
+/* cada ciudad es una línea con su color (--lc) */
+.estacion-cod.hecha { background: var(--lc, var(--acento)); border-color: var(--lc, var(--acento)); }
+.estacion-cod.actual { border-color: var(--lc, var(--linea)); color: var(--lc, var(--linea)); }
+.tren-paradas::before, .tren-ciudad.conq .tren-paradas::before { background: var(--lc, var(--tinta)); }
+.tren-ciudad.conq .tren-ciudad-nombre, .tren-ciudad-nombre { color: var(--lc, var(--tinta)); }
+.futuro-bloque .tren-ciudad-nombre { color: var(--tinta-suave); }
+.hito-fila.superado { border-color: var(--lc, #e0b3a8); background: color-mix(in srgb, var(--lc, #c23a2b) 9%, var(--superficie)); }
+.grupo-ciudad-cab b, .galeria-ciudad-cab b { border-bottom: 3px solid var(--lc, var(--tinta)); }
+.panel-linea .panel-cab .estacion-cod { border-color: var(--lc, var(--tinta)); }
+
+/* mapa: tierra limpia, ruta de metro con borde de papel */
+.mapa-full .caja-mapa { background: #cfe2e7; }
+.pref { stroke: #fbf8f1; stroke-width: 0.5; stroke-linejoin: round; }
+.pref-conquistada { stroke: #fbf8f1; fill: #eab3a4; }
+.via-casing { fill: none; stroke: #fbf8f1; stroke-width: 5.2; stroke-linecap: round; stroke-linejoin: round; }
+.via-base { fill: none; stroke: #3a3733; stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; opacity: 1; }
+.via-progreso-fija, .via-progreso { stroke: var(--acento); stroke-width: 2.4; stroke-linejoin: round; }
