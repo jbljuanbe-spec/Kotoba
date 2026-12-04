@@ -2197,3 +2197,7 @@ a.fila-salida:hover { background: #26231f; }
 .creditos { margin: 8px 0 28px; }
 .creditos summary { cursor: pointer; font-weight: 700; padding: 6px 0; }
 .creditos ul { list-style: none; display: flex; flex-direction: column; gap: 8px; padding: 8px 0 0; }
+
+/* Vuelo a ciudades sin vía de tren (Naha) */
+.via-vuelo { fill: none; stroke: var(--tinta); stroke-width: 2.5px; stroke-dasharray: 1 7; stroke-linecap: round; vector-effect: non-scaling-stroke; opacity: 0.7; }
+.vuelo-kanji { font-size: calc(var(--u) * 12px); font-weight: 700; fill: var(--tinta); text-anchor: middle; paint-order: stroke; stroke: var(--fondo); stroke-width: 3px; stroke-linejoin: round; pointer-events: none; }

@@ -16,6 +16,9 @@ function fecha(ts) {
 
 const ORO = '#c23a2b';   // sello bermellón: ciudad superada
 const AMBAR = '#1a1816'; // tinta: examen listo
+// Ciudades a las que se llega en avión (no hay vía de tren).
+const AEREAS = new Set(['Naha']);
+const esAerea = c => AEREAS.has(c.nombre);
 const plural = (n, uno, varios) => `${n} ${n === 1 ? uno : varios}`;
 // Colores de línea de metro: cada ciudad es una línea con su color.
 const LINEAS = ['#e2572b', '#1f6fb5', '#2e8b57', '#7b4ea3', '#c9971c', '#00897b', '#8d5a2b', '#546e7a'];
@@ -87,10 +90,22 @@ export async function vistaViaje(cont, avisar) {
     </defs>`;
 
     const pos = enMapa.map(c => proyectar(c.lat, c.lon));
-    const viaBase = metroRuta(pos);
+    const posDe = Object.fromEntries(enMapa.map((c, i) => [c.id, pos[i]]));
+    const viaBase = metroRuta(enMapa.filter(c => !esAerea(c)).map(c => posDe[c.id]));
     let goldN = 0;
     while (goldN < ciudades.length && ciudades[goldN].examenAprobado) goldN++;
-    const viaOro = goldN >= 2 ? metroRuta(pos.slice(0, goldN)) : '';
+    const oroT = ciudades.slice(0, goldN).filter(c => !esAerea(c)).map(c => posDe[c.id]);
+    const viaOro = oroT.length >= 2 ? metroRuta(oroT) : '';
+    // Vuelos: arco punteado desde la ciudad anterior; 飛 en el centro.
+    const vuelos = enMapa.map((c, i) => {
+      if (!esAerea(c) || i === 0 || esAerea(enMapa[i - 1])) return '';
+      const a = pos[i - 1], b = pos[i], mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+      const len = Math.hypot(b.x - a.x, b.y - a.y), cx = mx - (b.y - a.y) * 0.18, cy = my + (b.x - a.x) * 0.18;
+      const qx = (a.x + 2 * cx + b.x) / 4, qy = (a.y + 2 * cy + b.y) / 4;
+      const hecho = ciudades.find(k => k.id === c.id)?.examenAprobado;
+      return `<path class="via-vuelo" ${hecho ? `style="stroke:${ORO}"` : ''} d="M${a.x.toFixed(1)},${a.y.toFixed(1)} Q${cx.toFixed(1)},${cy.toFixed(1)} ${b.x.toFixed(1)},${b.y.toFixed(1)}"><title>Vuelo a ${esc(c.nombre)}</title></path>
+        <text class="vuelo-kanji" lang="ja" x="${qx.toFixed(1)}" y="${qy.toFixed(1)}" dy="0.35em">飛</text>`;
+    }).join('');
 
     const nodos = enMapa.map(c => {
       const { x, y } = proyectar(c.lat, c.lon);
@@ -134,6 +149,7 @@ export async function vistaViaje(cont, avisar) {
       <path class="via-casing" d="${viaBase}"/>
       <path class="via-base" d="${viaBase}"/>
       ${viaOro ? `<path class="via-progreso-fija" d="${viaOro}"/>` : ''}
+      ${vuelos}
       ${nodos}${fujiNodo}
     </svg>`;
   }
